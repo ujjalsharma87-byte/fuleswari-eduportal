@@ -1,0 +1,29 @@
+# Database, Vault & Backup Data (never commit school PII or credentials)
+data/
+migrations/postgres/data_batches/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+vault/
+
+# Environment & Secret Files
+.env
+.env.*
+*.pem
+*.key
+*.secret
+
+# Python / Test / OS Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.pytest_cache/
+.agent_temp/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+name: Fuleswari EduPortal CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile backend modules
+        run: python -m compileall -q app.py database.py db_health.py scheduler.py hs_engine.py v2_engine.py class9_engine.py admin_modules.py tt_intelligence.py xlsx_writer.py eduportal_agent.py erp
+
+      - name: Run full unit & integration test suite
+        run: python -m unittest discover -s tests

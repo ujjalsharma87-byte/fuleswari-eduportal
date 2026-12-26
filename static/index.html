@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1120">
+  <title>Fuleswari EduPortal · Integrated School ERP</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/class9_prep.css">
+  <link rel="stylesheet" href="/css/smart_owl.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="boot" class="boot"><div class="boot-spinner"></div></div>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="login-view" class="login hidden" aria-label="Sign in">
+    <div class="login-bg">
+      <div class="login-grid" aria-hidden="true"></div>
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+    </div>
+    <div class="login-wrap">
+      <aside class="login-brand">
+        <div class="brand-geo" aria-hidden="true"></div>
+        <div class="brand-top">
+          <div class="orv-portal-wing" style="border-radius:16px 16px 26px 16px;padding:10px 18px;box-shadow:0 12px 28px rgba(8,11,42,.35)">
+            <div class="orv-wing-logo" style="width:42px;height:42px"><img src="/logo.svg" alt="Fuleswari Girls HS School Logo"></div>
+            <div class="orv-wing-text">
+              <strong style="font-size:15px">Fuleswari EduPortal</strong>
+              <span>Official School ERP · Sivasagar</span>
+            </div>
+          </div>
+          <span class="brand-badge"><i data-icon="shield"></i> Sivasagar, Assam · Official ERP Portal</span>
+        </div>
+        <h1 id="login-school-h1">FULESWARI GIRLS HS SCHOOL<br><span>Fuleswari EduPortal – Integrated School ERP</span></h1>
+        <p class="brand-desc">An integrated digital ecosystem for academic excellence, school administration and institutional management.</p>
+        <ul class="brand-points">
+          <li><span class="bp-ico"><i data-icon="calendar"></i></span><span>Smart Timetable &amp; Academic Management</span></li>
+          <li><span class="bp-ico"><i data-icon="clipboard"></i></span><span>Automated Attendance &amp; Examination</span></li>
+          <li><span class="bp-ico"><i data-icon="shield"></i></span><span>Secure Role-Based School ERP</span></li>
+        </ul>
+        <div class="login-owl-showcase" id="login-owl-showcase" aria-live="polite"></div>
+      </aside>
+      <div class="login-card" id="login-card">
+        <div class="auth-lamp" id="auth-lamp" aria-hidden="true">
+          <div class="lamp-beam" aria-hidden="true"></div>
+          <button type="button" class="lamp-fixture" id="lamp-pull-btn" tabindex="-1" aria-label="Toggle login light">
+            <svg class="lamp-svg" viewBox="0 0 120 82" width="120" height="82" aria-hidden="true"></svg>
+          </button>
+          <span class="lamp-status" id="lamp-status">● Lights Off</span>
+        </div>
+        <div class="auth-tabs" id="auth-mode-tabs" role="tablist" aria-label="Authentication mode">
+          <span class="auth-pill" aria-hidden="true"></span>
+          <button type="button" class="active" data-amode="login" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" data-amode="provisioning" role="tab" aria-selected="false">Account Access</button>
+        </div>
+        <div class="auth-header" id="auth-header">
+          <h2 id="auth-heading">Welcome Back</h2>
+          <p class="muted" id="auth-sub">Select your role and sign in to continue</p>
+        </div>
+        <div class="role-picker" id="role-picker" role="tablist" aria-label="Primary portal roles"></div>
+
+        <div class="auth-stage" id="auth-stage">
+        <!-- SIGN IN FORM -->
+        <form id="login-form" class="auth-panel active" autocomplete="on" novalidate>
+          <div class="field float">
+            <i data-icon="user"></i>
+            <input id="login-user" name="username" placeholder=" " autocomplete="username" required>
+            <label for="login-user">Username</label>
+          </div>
+          <div class="field float pw-field">
+            <i data-icon="lock"></i>
+            <input id="login-pass" name="password" type="password" placeholder=" " autocomplete="current-password" required>
+            <label for="login-pass">Password</label>
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false" data-icon="eye"></button>
+          </div>
+          <div class="login-meta-row">
+            <button type="button" id="forgot-pw-btn" class="auth-switch-link forgot-link">Forgot password?</button>
+          </div>
+          <div class="login-error" id="login-error" role="alert"></div>
+          <button class="btn btn-primary btn-block btn-lg" id="login-btn" type="submit">
+            <span class="btn-label">Sign In as <b id="login-role-name">Principal</b></span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- AUTHORIZED ACCOUNT PROVISIONING NOTICE -->
+        <div id="provisioning-panel" class="auth-panel hidden">
+          <div class="prov-card">
+            <div class="prov-head">
+              <i data-icon="shield"></i>
+              <strong id="prov-notice-title">Authorized Account Provisioning</strong>
+            </div>
+            <p id="prov-notice-body">
+              Public self-registration is disabled to protect student, staff, and financial records. New staff, teacher, student, or parent accounts are created by the Principal or Super Administrator.
+            </p>
+          </div>
+        </div>
+        </div>
+
+        <div class="auth-switch-bar">
+          <span id="auth-switch-text">Need an account or password reset?</span>
+          <button type="button" id="auth-switch-btn" class="auth-switch-link">Account Policy</button>
+        </div>
+        <div class="reg-entry-bar">
+          <button type="button" class="btn btn-sm reg-entry-btn" id="open-register-btn"><i data-icon="user"></i><span>Create Account / Register</span></button>
+          <button type="button" class="btn btn-sm reg-status-entry-btn" id="open-reg-status-btn"><i data-icon="search"></i><span>Track Status</span></button>
+        </div>
+        <footer class="beehive-copy login-copy">
+          <svg class="bh-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2 6.5 5.2v6.4L12 14.8l5.5-3.2V5.2L12 2zm-6.5 9.8L2 13.8v4.4L6.5 21l4.5-2.6v-4.4l-5.5-2.2zm13 0L13 14v4.4L17.5 21l4.5-2.8v-4.4l-3.5-2z"/></svg>
+          <span>&copy; 2026 <strong>Beehive</strong>. All rights reserved.</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ USER REGISTRATION & STATUS TRACKER ============ -->
+  <section id="registration-view" class="office-role-view hidden" aria-label="User Registration">
+    <div class="login-bg">
+      <div class="login-grid" aria-hidden="true"></div>
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    </div>
+    <div class="office-role-shell reg-shell">
+      <header class="office-role-topbar">
+        <div class="orv-portal-wing">
+          <div class="orv-wing-logo"><img src="/logo.svg" alt="Fuleswari EduPortal"></div>
+          <div class="orv-wing-text">
+            <strong>Fuleswari EduPortal</strong>
+            <span>Registration &amp; Status</span>
+          </div>
+        </div>
+        <div class="orv-header-bar">
+          <div class="orv-brand">
+            <div class="orv-logo"><img src="/logo.svg" alt="Fuleswari Girls HS School Logo"></div>
+            <div>
+              <strong>FULESHWARI GIRLS’ HS SCHOOL</strong>
+              <small>Self-Registration &amp; Approval Tracking</small>
+            </div>
+          </div>
+          <div class="orv-user-bar">
+            <div class="auth-tabs reg-top-tabs" id="reg-mode-tabs" role="tablist" aria-label="Registration options">
+              <button type="button" class="active" data-rmode="register" role="tab" aria-selected="true">Create Account</button>
+              <button type="button" data-rmode="status" role="tab" aria-selected="false">Check Status</button>
+            </div>
+            <button type="button" class="btn btn-sm orv-ghost-btn" id="reg-back-login-btn"><i data-icon="logout"></i><span>Back to Sign In</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="teacher-registration-container" id="reg-scroll-container" tabindex="0" aria-label="Registration form scroll container">
+      <div id="reg-form-panel">
+        <div class="office-role-hero reg-hero">
+          <span class="brand-badge"><i data-icon="shield"></i> Approval-Gated Registration</span>
+          <h1>Create Your EduPortal Account</h1>
+          <p>Register your account to access the Fuleswari Girls HS School digital administration portal.</p>
+        </div>
+
+        <ol class="reg-progress" id="reg-progress" aria-label="Registration steps">
+          <li class="reg-step active"><span>1</span> Personal Details</li>
+          <li class="reg-step"><span>2</span> Employment</li>
+          <li class="reg-step"><span>3</span> Role &amp; Account</li>
+          <li class="reg-step"><span>4</span> Confirmation</li>
+        </ol>
+
+        <form id="reg-main-form" class="reg-form teacher-registration-form" novalidate>
+          <div class="reg-section" data-reg-step="1">
+            <h3>A. Personal Information</h3>
+            <div class="reg-grid">
+              <label>Full Name <span class="req">*</span><input name="full_name" class="input" required placeholder="e.g. Ananya Sarmah"></label>
+              <label>Date of Birth (Optional)<input name="dob" type="date" class="input"></label>
+              <label>Gender (Optional)
+                <select name="gender" class="input">
+                  <option value="">Prefer not to specify</option>
+                  <option value="FEMALE">Female</option>
+                  <option value="MALE">Male</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </label>
+              <label>Mobile Number <span class="req">*</span><input name="mobile" class="input" required placeholder="10-digit mobile number"></label>
+              <label>Email Address <span class="req">*</span><input name="email" type="email" class="input" required placeholder="name@fghss.edu.in"></label>
+              <label>Complete Address (Optional)<input name="address" class="input" placeholder="Ward / Town, Sivasagar, Assam"></label>
+            </div>
+          </div>
+
+          <div class="reg-section" data-reg-step="2">
+            <h3>B. Employment Information</h3>
+            <div id="reg-shiksha-box" class="reg-shiksha-box">
+              <div class="reg-shiksha-head">
+                <div>
+                  <strong>Shiksha Portal Employee ID Retrieval</strong>
+                  <p class="muted" id="reg-shiksha-sub">Enter your Full Name plus Date of Birth or Mobile Number above, then retrieve your verified Employee ID from the official Shiksha Portal. No Shiksha Portal password is ever requested.</p>
+                </div>
+                <span class="badge amber" id="reg-shiksha-status-badge">Checking Connector…</span>
+              </div>
+              <div class="reg-shiksha-controls">
+                <label class="reg-shiksha-ref-lbl">Shiksha Verification / Reference ID (Optional)
+                  <input id="reg-shiksha-ref" name="shiksha_reference" class="input" placeholder="Optional reference / teacher registry code">
+                </label>
+                <button type="button" class="btn btn-primary btn-sm" id="reg-shiksha-fetch-btn">
+                  <span class="btn-label">Retrieve Employee ID from Shiksha Portal</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="reg-shiksha-msg hidden" id="reg-shiksha-msg" role="status" aria-live="polite"></div>
+            </div>
+            <div class="reg-grid">
+              <label for="reg-f-employee-id">Employee ID <span class="req hidden" id="reg-emp-req">*</span>
+                <div class="reg-emp-input-wrap">
+                  <input id="reg-f-employee-id" name="employee_id" class="input" readonly aria-readonly="true" placeholder="Auto-retrieved via Shiksha Portal">
+                  <span class="reg-emp-lock-pill" id="reg-emp-lock-pill"><i data-icon="lock"></i><span id="reg-emp-lock-text">Read-only</span></span>
+                </div>
+                <small class="muted" id="reg-emp-hint" style="font-size:11.5px;margin-top:4px;display:block">Read-only for teachers: auto-populated when Shiksha Portal API is connected, or kept Pending Administrator Verification.</small>
+              </label>
+              <label>Designation <span class="req">*</span><input name="designation" class="input" required placeholder="e.g. Assistant Teacher / Office Assistant"></label>
+              <label>Department / Subject <span class="req" id="reg-dept-req">*</span><input id="reg-dept-subject" name="department_subject" class="input" required placeholder="e.g. Mathematics / General Office"></label>
+              <label>Date of Joining (Optional)<input name="date_of_joining" type="date" class="input"></label>
+              <label>Employment Status <span class="req">*</span>
+                <select name="employment_status" class="input">
+                  <option value="REGULAR">Regular</option>
+                  <option value="CONTRACTUAL">Contractual</option>
+                  <option value="PROBATION">Probation</option>
+                  <option value="DEPUTATION">Deputation</option>
+                  <option value="TEMPORARY">Temporary</option>
+                </select>
+              </label>
+              <label>School Name (Verified)<input id="reg-school-readonly" name="school_name" class="input" value="Fuleswari Girls HS School, Sivasagar, Assam" readonly></label>
+            </div>
+          </div>
+
+          <div class="reg-section" data-reg-step="3">
+            <h3>C. Account &amp; Role Selection</h3>
+            <div class="reg-role-cards" id="reg-role-cards" role="group" aria-label="Account role">
+              <button type="button" class="reg-role-card" data-reg-role="principal" aria-pressed="false">
+                <span class="orv-card-ico orv-card-art" data-reg-art="security"><i data-icon="shield"></i></span>
+                <div><strong>Principal</strong><small>Requires admin invitation code &amp; approval</small></div>
+              </button>
+              <button type="button" class="reg-role-card" data-reg-role="office" aria-pressed="false">
+                <span class="orv-card-ico orv-card-art" data-reg-art="office"><i data-icon="briefcase"></i></span>
+                <div><strong>Office</strong><small>Specialised Office roles assigned post-approval</small></div>
+              </button>
+              <button type="button" class="reg-role-card selected" data-reg-role="teacher" aria-pressed="true">
+                <span class="orv-card-ico orv-card-art" data-reg-art="staff"><i data-icon="book"></i></span>
+                <div><strong>Teacher</strong><small>Employee ID verified against staff directory</small></div>
+              </button>
+            </div>
+
+            <div id="reg-principal-wrap" class="reg-role-notice hidden">
+              <label>Administrator Invitation Code <span class="req">*</span>
+                <input name="invitation_code" class="input" placeholder="Enter Super Administrator invitation code">
+              </label>
+              <p class="muted" style="margin:6px 0 0;font-size:12px">Principal registration requires an active invitation code and obeys institutional active Principal limits.</p>
+            </div>
+            <div id="reg-office-note" class="reg-role-notice hidden">
+              <strong>Office Verification Policy:</strong> Employee ID is verified prior to activation. Specialised Office ERP roles (Finance, PM POSHAN, Library, Auditor) are assigned separately by the administrator after approval.
+            </div>
+            <div id="reg-teacher-note" class="reg-role-notice">
+              <strong>Teacher Staff Verification:</strong> Your Employee ID must match an existing active staff profile, with Department / Subject entered above.
+            </div>
+
+            <div class="reg-grid" style="margin-top:14px">
+              <label>Preferred Username <span class="req">*</span><input name="username" class="input" required placeholder="e.g. ananya.teacher" autocomplete="username"></label>
+              <div class="field float" style="margin:0">
+                <input id="reg-f-pw" name="password" type="password" placeholder=" " autocomplete="new-password" required>
+                <label for="reg-f-pw">Password *</label>
+                <button type="button" class="pw-toggle" id="reg-f-pw-toggle" aria-label="Show password" data-icon="eye"></button>
+              </div>
+              <div class="field float" style="margin:0">
+                <input id="reg-f-cpw" name="confirm_password" type="password" placeholder=" " autocomplete="new-password" required>
+                <label for="reg-f-cpw">Confirm Password *</label>
+                <button type="button" class="pw-toggle" id="reg-f-cpw-toggle" aria-label="Show password" data-icon="eye"></button>
+              </div>
+            </div>
+            <div class="pw-guide" id="reg-f-pw-guide" style="margin-top:10px">
+              <div class="pw-rules">
+                <span class="pw-rule" data-rule="len">● 8+ chars</span>
+                <span class="pw-rule" data-rule="alpha">● Letters</span>
+                <span class="pw-rule" data-rule="num">● Numbers</span>
+                <span class="pw-rule" data-rule="spec">● Special</span>
+                <span class="pw-rule" data-rule="nospace">● No spaces</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reg-section" data-reg-step="4">
+            <h3>D. Declaration &amp; Submission</h3>
+            <label class="reg-decl-row">
+              <input type="checkbox" id="reg-f-decl" name="declaration_accepted" required>
+              <span>I confirm that the information provided is correct and I am authorised to request access to Fuleswari EduPortal.</span>
+            </label>
+            <div class="login-error" id="reg-form-error" role="alert"></div>
+            <div class="reg-form-actions">
+              <button type="submit" class="btn btn-primary btn-lg orv-continue-btn" id="reg-submit-btn">
+                <span class="btn-label">Submit Registration</span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="btn btn-lg reg-cancel-btn" id="reg-cancel-btn">Cancel</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="reg-confirm-panel" class="prov-card reg-confirm-card hidden" role="status">
+          <div class="orv-empty-ico" style="background:rgba(16,185,129,.22);color:#6EE7B7"><i data-icon="check"></i></div>
+          <span class="badge green">Pending Approval</span>
+          <h2>Registration Request Submitted</h2>
+          <p id="reg-confirm-msg">Your registration request has been submitted successfully. Your account will become active after verification and approval by the system administrator.</p>
+          <div class="reg-id-pill">Request ID: <strong id="reg-confirm-id">REG-2026-0001</strong></div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+            <button type="button" class="btn btn-primary btn-sm" id="reg-confirm-status-btn">Track Status</button>
+            <button type="button" class="btn btn-sm orv-ghost-btn" id="reg-confirm-login-btn">Return to Sign In</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="reg-status-panel" class="hidden">
+        <div class="office-role-hero">
+          <span class="brand-badge"><i data-icon="search"></i> Application Status Tracker</span>
+          <h1>Track Registration Request</h1>
+          <p>Enter your Registration Request ID along with your registered Mobile Number or Email Address.</p>
+        </div>
+        <form id="reg-status-form" class="reg-section" novalidate>
+          <div class="reg-grid">
+            <label>Registration Request ID <span class="req">*</span><input id="reg-st-id" class="input" required placeholder="e.g. REG-2026-0001"></label>
+            <label>Registered Mobile Number or Email <span class="req">*</span><input id="reg-st-contact" class="input" required placeholder="10-digit mobile or email"></label>
+          </div>
+          <div class="login-error" id="reg-status-error" role="alert" style="margin-top:10px"></div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-top:12px">Check Application Status</button>
+        </form>
+        <div id="reg-status-result" class="hidden" style="margin-top:14px"></div>
+        <div id="reg-correction-box" class="reg-section hidden" style="margin-top:14px">
+          <h3>Submit Requested Corrections</h3>
+          <form id="reg-corr-form" class="reg-grid" novalidate>
+            <input type="hidden" id="reg-corr-reqid" name="request_id">
+            <input type="hidden" id="reg-corr-verify" name="verify_contact">
+            <label>Updated Full Name<input name="full_name" class="input" placeholder="Leave blank to keep existing"></label>
+            <label>Updated Employee ID<input name="employee_id" class="input" placeholder="Leave blank to keep existing"></label>
+            <label>Updated Designation<input name="designation" class="input" placeholder="Leave blank to keep existing"></label>
+            <label>Updated Dept / Subject<input name="department_subject" class="input" placeholder="Leave blank to keep existing"></label>
+            <label>Updated Mobile<input name="mobile" class="input" placeholder="Leave blank to keep existing"></label>
+            <label>Updated Email<input name="email" class="input" placeholder="Leave blank to keep existing"></label>
+            <div style="grid-column:1 / -1"><button type="submit" class="btn btn-primary btn-sm">Resubmit Corrected Application</button></div>
+          </form>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OFFICE ROLE SELECTION ============ -->
+  <section id="office-role-view" class="office-role-view hidden" aria-label="Office Role Selection">
+    <div class="orv-backdrop" aria-hidden="true">
+      <div class="orv-sun-glow"></div>
+      <div class="orv-horizon-wave"></div>
+    </div>
+    <div class="office-role-shell">
+      <header class="office-role-topbar">
+        <div class="orv-portal-wing">
+          <img src="/logo.svg" alt="Fuleswari EduPortal Emblem" class="orv-wing-logo">
+          <div>
+            <strong>Fuleswari</strong>
+            <small>EduPortal</small>
+          </div>
+        </div>
+        <div class="orv-header-bar">
+          <div class="orv-brand">
+            <div class="orv-logo"><img src="/logo.svg" alt="Fuleswari Girls HS School Logo"></div>
+            <div>
+              <strong id="orv-school-name">FULESWARI GIRLS’ HS SCHOOL</strong>
+              <small>Office Administration Portal</small>
+            </div>
+          </div>
+          <div class="orv-user-bar">
+            <div class="orv-user-menu-wrap">
+              <button type="button" class="orv-user-pill orv-user-pill-btn" id="orv-user-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="orv-user-dropdown">
+                <i data-icon="user"></i>
+                <span id="orv-user-name">Authenticated Office User</span>
+                <span class="orv-pill-chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="dropdown orv-user-dropdown" id="orv-user-dropdown" role="menu">
+                <div class="dd-head" id="orv-dd-head"><strong>Office User</strong><small>Office Administration Portal</small></div>
+                <button type="button" class="orv-dd-item" id="orv-motion-btn" title="Toggle UI Animations" role="menuitem"><i data-icon="wand"></i><span id="orv-motion-label">Animations: On</span></button>
+                <button type="button" class="orv-dd-item" id="orv-back-btn" role="menuitem"><i data-icon="chevLeft"></i><span>Back to Login</span></button>
+              </div>
+            </div>
+            <div class="notif-menu orv-notif-wrap">
+              <button type="button" class="icon-btn orv-bell-btn" id="orv-bell-btn" aria-haspopup="true" aria-expanded="false" aria-controls="orv-notif-dropdown" aria-label="Notifications" title="Notifications &amp; Circulars">
+                <i data-icon="bell"></i>
+                <span class="notif-badge hidden" id="orv-bell-count">0</span>
+              </button>
+              <div class="dropdown notif-dropdown orv-notif-dropdown" id="orv-notif-dropdown" role="region" aria-label="Notifications">
+                <div class="dd-head notif-dd-head">
+                  <div><strong>Office Circulars &amp; Alerts</strong><small id="orv-notif-sub">Latest updates</small></div>
+                </div>
+                <div class="notif-dd-list" id="orv-notif-list"></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm orv-logout-btn" id="orv-logout-btn"><i data-icon="logout"></i><span>Logout</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="office-role-hero">
+        <h1>Welcome to <span class="orv-gold-txt">Office Administration</span></h1>
+        <p id="orv-hero-sub">Select your administrative role to continue.</p>
+        <div class="orv-hero-bar" aria-hidden="true"></div>
+      </div>
+
+      <div class="orv-stage">
+        <aside class="orv-mascot-col" aria-label="Fuleswari Smart Owl Assistant">
+          <div class="orv-speech-bubble" id="orv-speech-bubble" role="status" aria-live="polite">
+            <span id="orv-speech-text">Hi! 👋 Please select your administrative role to get started.</span>
+            <span class="orv-bubble-sparks" aria-hidden="true"></span>
+          </div>
+          <div class="orv-owl-wrap" id="orv-owl-wrap"></div>
+        </aside>
+
+        <div class="orv-cards-col">
+          <div id="office-role-grid" class="office-role-grid" role="list" aria-label="Assigned specialized ERP roles"></div>
+
+          <div id="office-role-empty" class="office-role-empty hidden" role="alert">
+            <div class="orv-empty-ico"><i data-icon="shield"></i></div>
+            <h2>Access Not Configured</h2>
+            <p>No administrative roles have been assigned to your account. Please contact the system administrator.</p>
+            <button type="button" class="btn orv-logout-btn" id="orv-empty-logout-btn"><i data-icon="logout"></i><span>Logout</span></button>
+          </div>
+
+          <footer class="office-role-footer" id="office-role-actions">
+            <div class="orv-selected-wrap">
+              <span class="orv-sel-info-badge" aria-hidden="true"><i data-icon="info"></i></span>
+              <span id="orv-selected-indicator">No role selected yet — choose an administrative role card above.</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg orv-continue-btn" id="office-role-continue-btn" disabled>
+              <span class="btn-label">Continue <span class="orv-btn-arrow" aria-hidden="true">&rarr;</span></span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </footer>
+        </div>
+      </div>
+
+      <div class="orv-trust-strip" aria-label="Portal highlights">
+        <div class="orv-trust-item">
+          <span class="orv-trust-ico gold"><i data-icon="zap"></i></span>
+          <div><strong>Quick Access</strong><small>All office tasks in one place</small></div>
+        </div>
+        <div class="orv-trust-item">
+          <span class="orv-trust-ico teal"><i data-icon="shield"></i></span>
+          <div><strong>Secure &amp; Role-based</strong><small>Access only to authorised modules</small></div>
+        </div>
+        <div class="orv-trust-item">
+          <span class="orv-trust-ico violet"><i data-icon="layers"></i></span>
+          <div><strong>Integrated Records</strong><small>Students, staff, finance and more</small></div>
+        </div>
+        <div class="orv-trust-item">
+          <span class="orv-trust-ico blue"><i data-icon="download"></i></span>
+          <div><strong>Reports &amp; Export</strong><small>Generate and download official reports</small></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APP SHELL ============ -->
+  <div id="app-view" class="app hidden">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sb-brand sb-brand-wing">
+        <div class="sb-logo" style="padding:2px;border-radius:50%;background:linear-gradient(135deg,#fff,#eef2ff);box-shadow:0 4px 12px rgba(29,78,216,.22)"><img src="/logo.svg" alt="School Logo" style="width:100%;height:100%;object-fit:contain"></div>
+        <div class="sb-brand-meta" style="min-width:0;flex:1"><strong id="sb-school-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Fuleswari Girls’ HS School</strong><small id="sb-brand-sub">Fuleswari EduPortal</small></div>
+        <button type="button" class="icon-btn sb-brand-edit" id="sb-rename-school" title="Rewrite School Name" aria-label="Edit school name" data-icon="edit"></button>
+        <button type="button" class="icon-btn sb-collapse-btn" id="sb-collapse-btn" title="Collapse / Expand Sidebar" aria-label="Collapse sidebar" aria-pressed="false" data-icon="chevLeft"></button>
+      </div>
+      <nav class="sb-nav" id="sb-nav" aria-label="Portal modules"></nav>
+      <div class="sb-foot">
+        <div class="sb-user" id="sb-user"></div>
+        <button type="button" class="sb-logout sb-help-btn" id="sb-help-btn"><i data-icon="info"></i><span>Smart Owl Guide</span></button>
+        <button class="sb-logout" id="logout-btn"><i data-icon="logout"></i><span>Sign out</span></button>
+      </div>
+    </aside>
+    <div class="sb-overlay" id="sb-overlay" aria-hidden="true"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button>
+        <div class="tb-title">
+          <div class="tb-breadcrumb" id="page-breadcrumb">Overview</div>
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-sub"></p>
+        </div>
+        <div class="tb-right">
+          <div class="tb-context-bar" id="tb-context-bar" aria-label="Active Academic Context"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="lang-toggle-btn" title="Switch English / Assamese">EN · অসমীয়া</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="top-rename-school-btn" title="Click to rewrite the school name">
+            <i data-icon="school"></i>
+            <span id="top-school-name">Fuleswari Girls’ HS School, Sivasagar</span>
+            <i data-icon="edit"></i>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm hidden" id="topbar-office-roles-btn" title="Open Office Administration Role Selection"><i data-icon="layers"></i><span>Office Roles</span></button>
+          <span class="role-badge" id="role-badge"></span>
+          <div class="notif-menu">
+            <button type="button" class="icon-btn notif-bell-btn" id="notif-bell-btn" aria-haspopup="true" aria-expanded="false" aria-controls="notif-dropdown" aria-label="Notifications and Circulars" title="Notifications &amp; Circulars">
+              <i data-icon="bell"></i>
+              <span class="notif-badge hidden" id="notif-bell-count">0</span>
+            </button>
+            <div class="dropdown notif-dropdown" id="notif-dropdown" role="region" aria-label="Notifications Center">
+              <div class="dd-head notif-dd-head">
+                <div><strong>Notifications &amp; Circulars</strong><small id="notif-dd-sub">Latest institutional updates</small></div>
+                <a href="#/erp-comm" class="notif-all-link">View All</a>
+              </div>
+              <div class="notif-dd-list" id="notif-dd-list">
+                <div class="muted" style="padding:12px;font-size:12.5px">Loading notices…</div>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="avatar" id="avatar-btn" aria-haspopup="true" aria-expanded="false" aria-controls="user-dropdown" aria-label="Account and Theme Settings"></button>
+            <div class="dropdown" id="user-dropdown">
+              <div class="dd-head" id="dd-head"></div>
+              <div style="padding:8px 12px;border-bottom:1px solid var(--line)">
+                <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Colour Palette</div>
+                <div class="theme-switcher" id="theme-switcher" style="background:transparent;border:0;padding:0;justify-content:flex-start" title="Switch EdTech Portal Colour Palette">
+                  <button type="button" class="theme-swatch active" data-theme-pick="sapphire" style="background:linear-gradient(135deg,#1d4ed8,#0d9488)" title="1. Academic Sapphire &amp; Emerald (Recommended Default)"></button>
+                  <button type="button" class="theme-swatch" data-theme-pick="indigo" style="background:linear-gradient(135deg,#4338ca,#d97706)" title="2. Oxford Indigo &amp; Warm Amber"></button>
+                  <button type="button" class="theme-swatch" data-theme-pick="emerald" style="background:linear-gradient(135deg,#047857,#0284c7)" title="3. Cambridge Evergreen &amp; Slate"></button>
+                  <button type="button" class="theme-swatch" data-theme-pick="teal" style="background:linear-gradient(135deg,#0f766e,#4f46e5)" title="4. Nordic Teal &amp; Harbor Navy"></button>
+                  <button type="button" class="theme-swatch" data-theme-pick="violet" style="background:linear-gradient(135deg,#6d28d9,#0891b2)" title="5. Executive Slate &amp; Royal Violet"></button>
+                </div>
+              </div>
+              <div class="motion-pref-row">
+                <span style="font-size:12px;font-weight:600;color:var(--text)">Appearance</span>
+                <button type="button" class="motion-pref-btn" id="appearance-pref-btn" aria-pressed="false" title="Switch Light or Dark workspace appearance">Light</button>
+              </div>
+              <div class="motion-pref-row">
+                <span style="font-size:12px;font-weight:600;color:var(--text)">UI Animations</span>
+                <button type="button" class="motion-pref-btn is-on" id="motion-pref-btn" aria-pressed="true">On</button>
+              </div>
+              <button id="switch-office-role-btn" class="hidden"><i data-icon="layers"></i> Switch Office Role</button>
+              <button id="chg-pw-btn"><i data-icon="key"></i> Change password</button>
+              <button id="dd-logout"><i data-icon="logout"></i> Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="content" id="content" tabindex="-1"></div>
+      <footer class="beehive-copy app-footer">
+        <svg class="bh-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2 6.5 5.2v6.4L12 14.8l5.5-3.2V5.2L12 2zm-6.5 9.8L2 13.8v4.4L6.5 21l4.5-2.6v-4.4l-5.5-2.2zm13 0L13 14v4.4L17.5 21l4.5-2.8v-4.4l-3.5-2z"/></svg>
+        <span>&copy; 2026 <strong>Beehive</strong>. All rights reserved.</span>
+      </footer>
+    </main>
+  </div>
+  <div id="drawer-root"></div>
+
+  <div id="lights-curtain" class="lights-curtain" aria-hidden="true">
+    <div class="lc-bulb-wrap">
+      <svg class="lc-svg" viewBox="0 0 80 80" width="84" height="84">
+        <g class="lc-rays" stroke="#facc15" stroke-width="3" stroke-linecap="round">
+          <line x1="40" y1="4" x2="40" y2="12"/>
+          <line x1="14" y1="14" x2="20" y2="20"/>
+          <line x1="66" y1="14" x2="60" y2="20"/>
+          <line x1="4" y1="38" x2="12" y2="38"/>
+          <line x1="68" y1="38" x2="76" y2="38"/>
+        </g>
+        <path class="lc-glass" d="M40 16 C27 16 19 25 19 36 C19 44 24 50 28 55 L28 60 L52 60 L52 55 C56 50 61 44 61 36 C61 25 53 16 40 16 Z"/>
+        <path class="lc-fil" d="M34 42 L37 35 L40 41 L43 35 L46 42" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="30" y="62" width="20" height="5" rx="2.5" fill="#64748b"/>
+        <rect x="33" y="69" width="14" height="4" rx="2" fill="#475569"/>
+      </svg>
+    </div>
+    <div class="lc-label" id="lc-label">Lights Off</div>
+  </div>
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="true"></div>
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/smart_owl.js"></script>
+  <script src="/js/game.js"></script>
+  <script src="/js/class9_prep.js"></script>
+  <script src="/js/erp_ui_kit.js"></script>
+  <script src="/js/erp_foundation.js"></script>
+  <script src="/js/erp_master.js"></script>
+  <script src="/js/erp_students_v2.js"></script>
+  <script src="/js/erp_staff_v2.js"></script>
+  <script src="/js/erp_timetable.js"></script>
+  <script src="/js/erp_timetable_approval.js"></script>
+  <script src="/js/erp_attendance.js"></script>
+  <script src="/js/erp_asseb_results.js"></script>
+  <script src="/js/erp_exam_v2.js"></script>
+  <script src="/js/erp_academics.js"></script>
+  <script src="/js/erp_admin_ops.js"></script>
+  <script src="/js/erp_pm_poshan_v2.js"></script>
+  <script src="/js/erp_assets_v2.js"></script>
+  <script src="/js/erp_gunotsav_comm.js"></script>
+  <script src="/js/erp_documents_v2.js"></script>
+  <script src="/js/erp_teacher_portal_v2.js"></script>
+  <script src="/js/erp_portals.js"></script>
+  <script src="/js/erp_dashboards.js"></script>
+  <script src="/js/erp_registration.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

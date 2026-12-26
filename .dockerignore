@@ -1,0 +1,32 @@
+# Exclude local database, document vault, backups, secrets, tests, and IDE files
+data/
+backups/
+vault/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.env
+.env.*
+*.pem
+*.key
+*.secret
+
+# Python / tests / VCS / local artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+tests/
+.git/
+.gitignore
+*.log
+.DS_Store
+Thumbs.db
+run.bat
+run_demo.bat
+DEMO_*.md
+USER_GUIDE.md

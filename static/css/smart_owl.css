@@ -1,0 +1,740 @@
+/* Fuleswari Smart Owl — Volumetric 3D Mascot & Subtle Motion UI Layer */
+
+:root {
+  --owl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --owl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ------------------------------------------------------------ Core Smart Owl Rig */
+.owl-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  user-select: none;
+  perspective: 900px;
+}
+
+.owl-host.owl-layout-stack {
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+}
+
+.owl-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.38s var(--owl-ease), filter 0.3s ease;
+}
+
+.owl-size-lg .owl-stage { width: 152px; height: 162px; }
+.owl-size-md .owl-stage { width: 102px; height: 110px; }
+.owl-size-sm .owl-stage { width: 74px; height: 80px; }
+.owl-size-xs .owl-stage { width: 52px; height: 56px; }
+
+.owl-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 20px rgba(11, 17, 32, 0.34));
+  transform-origin: center bottom;
+}
+
+/* Volumetric rig groups */
+.owl-body-rig {
+  transform-origin: 100px 145px;
+  transition: transform 0.35s var(--owl-ease);
+}
+
+.owl-head-group {
+  transform-origin: 100px 92px;
+  transition: transform 0.35s var(--owl-ease);
+}
+
+.owl-wing-l {
+  transform-origin: 64px 128px;
+  transition: transform 0.36s var(--owl-spring);
+}
+
+.owl-wing-r {
+  transform-origin: 138px 126px;
+  transition: transform 0.36s var(--owl-spring);
+}
+
+.owl-tassel {
+  transform-origin: 146px 36px;
+  transition: transform 0.4s var(--owl-ease);
+}
+
+.owl-pupils {
+  transition: transform 0.18s ease-out;
+}
+
+.owl-eyelid {
+  transform-origin: center top;
+  transform: scaleY(0);
+  transition: transform 0.12s ease;
+}
+
+.owl-host.is-blinking .owl-eyelid,
+.owl-host[data-state="sleep"] .owl-eyelid {
+  transform: scaleY(1);
+}
+
+.owl-happy-eyes {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.owl-host[data-state="success"] .owl-happy-eyes {
+  opacity: 1;
+}
+
+.owl-host[data-state="success"] .owl-eyes-open,
+.owl-host[data-state="sleep"] .owl-eyes-open {
+  opacity: 0;
+}
+
+/* Privacy wing cover & cheeky one-eye peek for password field */
+.owl-privacy-wing {
+  opacity: 0;
+  transform: translateY(28px) scale(0.9);
+  transform-origin: 100px 120px;
+  transition: opacity 0.28s var(--owl-ease), transform 0.34s var(--owl-spring);
+}
+
+.owl-host.is-covering .owl-privacy-wing {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.owl-host.is-covering.is-peeking .owl-wing-cover-l {
+  transform: translate(-4px, 12px) rotate(-10deg);
+}
+
+.owl-host.is-covering .owl-wing-cover-l,
+.owl-host.is-covering .owl-wing-cover-r {
+  transition: transform 0.28s var(--owl-spring);
+}
+
+/* State badges floating cleanly above right shoulder */
+.owl-prop {
+  opacity: 0;
+  transform: scale(0.6) translateY(6px);
+  transform-origin: center center;
+  transition: opacity 0.24s ease, transform 0.34s var(--owl-spring);
+  pointer-events: none;
+}
+
+.owl-host[data-state="thinking"] .owl-prop-think,
+.owl-host[data-state="working"] .owl-prop-work,
+.owl-host[data-state="success"] .owl-prop-success,
+.owl-host[data-state="approval"] .owl-prop-approval,
+.owl-host[data-state="error"] .owl-prop-error,
+.owl-host[data-state="guide"] .owl-prop-guide,
+.owl-host[data-state="sleep"] .owl-prop-sleep {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.owl-host[data-state="approval"] .owl-prop-approval {
+  animation: owlStampSlam 0.52s var(--owl-spring) both;
+}
+
+.owl-host[data-state="working"] .owl-gear-a {
+  transform-origin: 162px 46px;
+  animation: owlSpin 3.6s linear infinite;
+}
+
+.owl-host[data-state="working"] .owl-gear-b {
+  transform-origin: 175px 60px;
+  animation: owlSpinRev 2.8s linear infinite;
+}
+
+/* ------------------------------------------------------------ State Animations */
+.owl-host[data-state="idle"] .owl-body-rig {
+  animation: owlBreath 4.2s ease-in-out infinite;
+}
+
+.owl-host[data-state="idle"] .owl-tassel {
+  animation: owlTasselSway 4.2s ease-in-out infinite;
+}
+
+.owl-host[data-state="welcome"] .owl-body-rig {
+  animation: owlWelcomeHop 1.5s var(--owl-ease) infinite;
+}
+
+.owl-host[data-state="welcome"] .owl-wing-r {
+  animation: owlWaveArm 0.85s ease-in-out infinite alternate;
+}
+
+.owl-host[data-state="thinking"] .owl-head-group {
+  transform: rotate(-6deg) translateY(-2px);
+}
+
+.owl-host[data-state="thinking"] .owl-wing-r {
+  transform: rotate(-42deg) translate(-10px, -18px);
+}
+
+.owl-host[data-state="thinking"] .owl-prop-think {
+  animation: owlFloatBadge 2.1s ease-in-out infinite;
+}
+
+.owl-host[data-state="working"] .owl-body-rig,
+.owl-host[data-state="loading"] .owl-body-rig {
+  animation: owlWorkLean 1.8s ease-in-out infinite;
+}
+
+.owl-host[data-state="working"] .owl-prop-work,
+.owl-host[data-state="loading"] .owl-prop-work {
+  opacity: 1;
+}
+
+.owl-host[data-state="success"] .owl-body-rig {
+  animation: owlSuccessCelebrate 0.9s var(--owl-spring) both;
+}
+
+.owl-host[data-state="success"] .owl-wing-l {
+  transform: rotate(22deg) translate(-3px, -6px);
+}
+
+.owl-host[data-state="success"] .owl-wing-r {
+  transform: rotate(-28deg) translate(3px, -8px);
+}
+
+.owl-host[data-state="approval"] .owl-wing-r {
+  transform: rotate(-34deg) translate(4px, -10px);
+}
+
+.owl-host[data-state="error"] .owl-head-group {
+  transform: rotate(8deg) translateY(2px);
+}
+
+.owl-host[data-state="guide"] .owl-wing-r,
+.owl-host[data-state="help"] .owl-wing-r,
+.owl-host[data-state="notification"] .owl-wing-r {
+  animation: owlPointRight 1.2s ease-in-out infinite alternate;
+}
+
+.owl-host[data-state="help"] .owl-prop-guide,
+.owl-host[data-state="notification"] .owl-prop-guide {
+  opacity: 1;
+}
+
+.owl-host[data-state="sleep"] .owl-body-rig,
+.owl-host[data-state="empty"] .owl-body-rig {
+  animation: owlSleepBreath 5.2s ease-in-out infinite;
+}
+
+.owl-host[data-state="sleep"] .owl-prop-sleep,
+.owl-host[data-state="empty"] .owl-prop-sleep {
+  animation: owlFloatBadge 3s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Speech Caption / Status Bubble */
+.owl-bubble {
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.42;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 10px 24px rgba(11, 17, 32, 0.24);
+  backdrop-filter: blur(8px);
+  max-width: 260px;
+  text-align: left;
+  transition: opacity 0.22s ease, transform 0.24s var(--owl-ease);
+}
+
+.owl-bubble strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+
+.owl-theme-light .owl-bubble {
+  color: #1e293b;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(99, 102, 241, 0.24);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.owl-theme-light .owl-bubble strong {
+  color: var(--primary, #3563f5);
+}
+
+/* Login Showcase Card */
+.login-owl-showcase {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(53, 99, 245, 0.08));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.login-owl-showcase .owl-bubble {
+  max-width: none;
+  flex: 1;
+}
+
+.login-brand {
+  padding: 36px 38px !important;
+}
+
+/* Dashboard Hero Owl Companion */
+.dh-owl-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  max-width: 310px;
+}
+
+.dh-owl-wrap .owl-bubble {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 12px;
+}
+
+.dh-owl-wrap .owl-bubble strong {
+  color: #fde68a;
+}
+
+/* Inline Workflow Panel (Timetable Generation & Approval Modal feedback) */
+.owl-workflow-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(99, 102, 241, 0.24);
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  margin-bottom: 12px;
+  transition: border-color 0.28s ease, background 0.28s ease;
+}
+
+.owl-workflow-banner.is-success {
+  border-color: #86efac;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+}
+
+.owl-workflow-banner.is-error {
+  border-color: #fecaca;
+  background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+}
+
+.owl-progress-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(99, 102, 241, 0.14);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.owl-progress-bar {
+  height: 100%;
+  width: 36%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3563f5, #7546f5);
+  animation: owlIndeterminate 1.3s ease-in-out infinite;
+}
+
+.owl-progress-bar.is-complete {
+  width: 100%;
+  animation: none;
+  background: linear-gradient(90deg, #10b981, #059669);
+  transition: width 0.35s var(--owl-ease);
+}
+
+/* Animations On/Off Control Row inside User Dropdown */
+.motion-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.motion-pref-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.motion-pref-btn.is-on {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.motion-pref-btn.is-off {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+/* ------------------------------------------------------------ Keyframes */
+@keyframes owlBreath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.015); }
+}
+
+@keyframes owlSleepBreath {
+  0%, 100% { transform: translateY(1px) scaleY(0.99); }
+  50% { transform: translateY(-1.5px) scaleY(1.012); }
+}
+
+@keyframes owlTasselSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes owlWelcomeHop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-6px) rotate(-2deg); }
+  70% { transform: translateY(-2px) rotate(1.5deg); }
+}
+
+@keyframes owlWaveArm {
+  0% { transform: rotate(-18deg) translate(2px, -6px); }
+  100% { transform: rotate(-44deg) translate(6px, -16px); }
+}
+
+@keyframes owlPointRight {
+  0% { transform: rotate(-16deg) translate(2px, -4px); }
+  100% { transform: rotate(-32deg) translate(9px, -10px); }
+}
+
+@keyframes owlWorkLean {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(2deg); }
+}
+
+@keyframes owlSuccessCelebrate {
+  0% { transform: scale(0.96) translateY(0); }
+  45% { transform: scale(1.05) translateY(-10px); }
+  75% { transform: scale(0.99) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes owlStampSlam {
+  0% { opacity: 0; transform: scale(1.8) rotate(-14deg) translateY(-14px); }
+  65% { opacity: 1; transform: scale(0.94) rotate(3deg) translateY(2px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+@keyframes owlFloatBadge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes owlSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes owlSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes owlIndeterminate {
+  0% { transform: translateX(-80%); }
+  50% { transform: translateX(120%); }
+  100% { transform: translateX(280%); }
+}
+
+/* ------------------------------------------------------------ Portal Subtle Motion UI */
+body:not(.motion-off) .btn {
+  transition: transform 0.16s var(--owl-ease), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body:not(.motion-off) .btn:not(:disabled):hover {
+  transform: translateY(-1.5px);
+}
+
+body:not(.motion-off) .btn:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+body:not(.motion-off) .card,
+body:not(.motion-off) .stat,
+body:not(.motion-off) .quick a,
+body:not(.motion-off) .erp-action-card {
+  transition: transform 0.22s var(--owl-ease), box-shadow 0.22s var(--owl-ease), border-color 0.22s ease;
+}
+
+body:not(.motion-off) .stat:hover,
+body:not(.motion-off) .erp-action-card:hover {
+  transform: translateY(-2.5px);
+}
+
+body:not(.motion-off) .sb-nav button {
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s var(--owl-ease);
+}
+
+body:not(.motion-off) .sb-nav button:hover svg {
+  transform: scale(1.1) translateX(1px);
+  transition: transform 0.18s var(--owl-ease);
+}
+
+body:not(.motion-off) .input,
+body:not(.motion-off) .fg input,
+body:not(.motion-off) .fg select,
+body:not(.motion-off) .fg textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body:not(.motion-off) .dash-stagger > * {
+  animation: owlStaggerIn 0.36s var(--owl-ease) both;
+}
+
+body:not(.motion-off) .dash-stagger > *:nth-child(2) { animation-delay: 0.04s; }
+body:not(.motion-off) .dash-stagger > *:nth-child(3) { animation-delay: 0.08s; }
+body:not(.motion-off) .dash-stagger > *:nth-child(4) { animation-delay: 0.12s; }
+body:not(.motion-off) .dash-stagger > *:nth-child(5) { animation-delay: 0.16s; }
+
+@keyframes owlStaggerIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Login Showcase Adjustment */
+@media (max-width: 880px) {
+  .login-owl-showcase {
+    margin-top: 12px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .login-owl-showcase .owl-size-lg .owl-stage {
+    width: 84px;
+    height: 90px;
+  }
+  .dh-owl-wrap {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* Manual Timetable Cell Feedback & Toast Micro-Motion */
+body:not(.motion-off) .cell.wb-drop-target {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 2px var(--primary, #3563f5), 0 8px 18px rgba(53, 99, 245, 0.22);
+}
+
+body:not(.motion-off) .cell.flash {
+  animation: owlCellUpdated 0.9s var(--owl-spring) both;
+}
+
+@keyframes owlCellUpdated {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); transform: scale(0.95); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.22); transform: scale(1.04); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); }
+}
+
+body:not(.motion-off) .toast {
+  animation: owlToastIn 0.28s var(--owl-spring) both;
+}
+
+body:not(.motion-off) .toast.success .ic {
+  animation: owlIconPop 0.45s var(--owl-spring) both;
+}
+
+@keyframes owlToastIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes owlIconPop {
+  0% { transform: scale(0.5); }
+  65% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+/* Compact Floating Smart Owl Action Confirmation Pill */
+.owl-mini-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 18px 36px rgba(11, 17, 32, 0.34);
+  backdrop-filter: blur(10px);
+  max-width: 340px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 0.24s ease, transform 0.28s var(--owl-spring);
+}
+
+.owl-mini-toast.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.owl-mini-toast strong {
+  display: block;
+  font-size: 12px;
+  color: #fde68a;
+}
+
+.owl-mini-toast span {
+  display: block;
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+/* Sidebar Help Companion Button */
+.sb-help-btn {
+  width: 100%;
+  margin-bottom: 8px;
+  background: rgba(53, 99, 245, 0.16);
+  color: #e0e7ff;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+}
+
+.sb-help-btn:hover {
+  background: rgba(53, 99, 245, 0.28);
+  color: #ffffff;
+}
+
+/* Variant Visibility: Academic vs Executive Office Blazer & Digital Register */
+.owl-host[data-variant="office"] .owl-academic-garb,
+.owl-host[data-variant="office"] .owl-grad-cap {
+  display: none;
+}
+
+.owl-host:not([data-variant="office"]) .owl-office-garb {
+  display: none;
+}
+
+.owl-tablet-scan {
+  opacity: 0;
+}
+
+.owl-host[data-variant="office"][data-state="working"] .owl-tablet-scan,
+.owl-host[data-variant="office"][data-state="thinking"] .owl-tablet-scan {
+  opacity: 1;
+  animation: owlTabletScan 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes owlTabletScan {
+  from { transform: translateY(0); }
+  to { transform: translateY(15px); }
+}
+
+/* Office Login Clean Navy-Blue, White & Gold Aesthetic (Office role selected only) */
+.login-wrap.office-login-theme .login-brand {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(245, 158, 11, 0.16), transparent 46%),
+    radial-gradient(circle at 86% 86%, rgba(56, 189, 248, 0.14), transparent 50%),
+    linear-gradient(155deg, #07142b 0%, #0b2247 58%, #102b56 100%);
+  border-right-color: rgba(250, 204, 21, 0.24);
+}
+
+.login-wrap.office-login-theme .brand-badge {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(250, 204, 21, 0.36);
+}
+
+.login-wrap.office-login-theme .login-owl-showcase {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(245, 158, 11, 0.10));
+  border-color: rgba(250, 204, 21, 0.38);
+  box-shadow: 0 14px 32px rgba(7, 20, 43, 0.42);
+}
+
+.login-wrap.office-login-theme .login-owl-showcase .owl-bubble strong {
+  color: #fde047;
+}
+
+.login-wrap.office-login-theme .role-opt.active {
+  border-color: rgba(245, 158, 11, 0.72);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22);
+}
+
+.orv-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.orv-owl-wrap {
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(245, 158, 11, 0.08));
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  max-width: 340px;
+}
+
+.orv-owl-wrap .owl-bubble {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 0;
+}
+
+.orv-owl-wrap .owl-bubble strong {
+  color: #fde047;
+}
+
+/* Mandatory Accessibility: User Toggle Off OR System Reduced Motion */
+body.motion-off *,
+body.motion-off *::before,
+body.motion-off *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owl-stage, .owl-body-rig, .owl-head-group, .owl-wing-l, .owl-wing-r, .owl-tassel, .owl-progress-bar {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

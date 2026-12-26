@@ -1,0 +1,5 @@
+# Fuleswari EduPortal runtime dependencies
+# Core SQLite mode uses Python 3.12+ standard library only.
+# Postgres / Supabase Supavisor Transaction Mode (:6543) driver & bounded pool:
+psycopg[binary]>=3.2,<4
+psycopg-pool>=3.2,<4

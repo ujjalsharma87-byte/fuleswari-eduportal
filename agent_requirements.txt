@@ -1,0 +1,4 @@
+# Optional AI Assistant + Supabase Postgres production driver
+google-antigravity>=0.1.24
+psycopg[binary]>=3.2,<4
+psycopg-pool>=3.2,<4

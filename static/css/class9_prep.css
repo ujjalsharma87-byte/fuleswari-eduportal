@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Class IX Preparation Guide, Engineering Health & Official Print Stylesheet
+   WCAG 2.1 AA Contrast · Responsive · Theme-Aware (All 5 Palettes)
+   ========================================================================== */
+
+.ix-hero {
+  background: var(--hero-grad);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ix-hero-left h2 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ix-hero-left p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+.ix-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ix-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ix-controls-bar select {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ix-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.ix-kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--primary);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  animation: ixStaggerUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ix-kpi:nth-child(1) { animation-delay: 0.02s; }
+.ix-kpi:nth-child(2) { animation-delay: 0.06s; }
+.ix-kpi:nth-child(3) { animation-delay: 0.10s; }
+.ix-kpi:nth-child(4) { animation-delay: 0.14s; }
+.ix-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.ix-kpi.emerald { border-left-color: #059669; }
+.ix-kpi.amber   { border-left-color: #d97706; }
+.ix-kpi.rose    { border-left-color: #dc2626; }
+.ix-kpi.violet  { border-left-color: #6d28d9; }
+
+.ix-kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ix-kpi-val {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 4px 0 2px;
+  line-height: 1.15;
+}
+
+.ix-kpi-sub {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Sub-navigation tabs */
+.ix-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  background: var(--card);
+  padding: 6px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.ix-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ix-tab:hover {
+  background: var(--primary-50);
+  color: var(--primary);
+}
+
+.ix-tab.active {
+  background: var(--btn-bg);
+  color: #fff;
+  box-shadow: 0 4px 12px var(--btn-shadow);
+}
+
+/* Status pills (3-signal accessible: border + icon/dot + high-contrast text) */
+.ix-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ix-pill.ok {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.ix-pill.warn {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.ix-pill.bad {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.ix-pill.info {
+  background: #eff6ff;
+  color: #1e40af;
+  border-color: #bfdbfe;
+}
+
+/* Progress bars */
+.ix-prog-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ix-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transform-origin: left center;
+  animation: ixBarReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ix-prog-fill.ok   { background: #059669; }
+.ix-prog-fill.warn { background: #d97706; }
+.ix-prog-fill.bad  { background: #dc2626; }
+
+/* Chapter Cards & Filter Strip */
+.ix-sub-chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ix-sub-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ix-sub-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.ix-chap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.ix-chap-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+  animation: ixStaggerUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ix-chap-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--primary-100);
+}
+
+.ix-chap-tip {
+  background: var(--primary-50);
+  border-left: 3px solid var(--primary);
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+/* Sticky Data Tables */
+.ix-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.ix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ix-table th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+
+.ix-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.ix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ix-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* Checklist Grid */
+.ix-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 10px;
+}
+
+.ix-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.ix-check-row.done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.ix-check-row {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+.ix-check-row:hover {
+  transform: translateX(2px);
+  border-color: var(--primary-100);
+}
+
+/* Smooth Tab Stage & Post-Save Confirmation Motion */
+.ix-panel-stage {
+  animation: ixPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ix-row-saved,
+.ix-chap-card.ix-row-saved {
+  animation: ixSavedGlow 1.25s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@keyframes ixPanelIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ixStaggerUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ixBarReveal {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes ixSavedGlow {
+  0%   { background-color: #dcfce7; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.38); }
+  100% { background-color: transparent; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ix-kpi,
+  .ix-prog-fill,
+  .ix-chap-card,
+  .ix-panel-stage,
+  .ix-row-saved {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Print-only institutional header & signature block (hidden on screen) */
+.ix-print-only {
+  display: none;
+}
+
+/* ==========================================================================
+   INSTITUTIONAL A4 PRINT ENGINE (@media print)
+   Produces clean A4 Timetables, Class IX Prep Handouts, Unit Test Notices & SERC Cards
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .sidebar,
+  .sb-overlay,
+  .topbar,
+  .app-footer,
+  .toasts,
+  .confetti,
+  .ix-tabs,
+  .ix-no-print,
+  .btn,
+  button:not(.print-keep) {
+    display: none !important;
+  }
+
+  .app,
+  .main,
+  .content,
+  .page {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ix-hero {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #0f172a !important;
+    box-shadow: none !important;
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .ix-hero-left p,
+  .ix-eyebrow {
+    color: #1e293b !important;
+    border-color: #94a3b8 !important;
+  }
+
+  .card,
+  .ix-kpi,
+  .ix-chap-card,
+  .ix-table-wrap {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border-color: #cbd5e1 !important;
+  }
+
+  .ix-print-only {
+    display: flex !important;
+    justify-content: space-between;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px dashed #64748b;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+}
+
+/* --- Step D: Class IX Prep & Print Studio Glassmorphism Alignment --- */
+html:not([data-appearance="dark"]) .ix-kpi,
+html:not([data-appearance="dark"]) .ix-card,
+html:not([data-appearance="dark"]) .ix-sub-card,
+html:not([data-appearance="dark"]) .ix-panel {
+  background: linear-gradient(155deg, rgba(246, 248, 255, 0.94) 0%, rgba(226, 233, 254, 0.90) 100%) !important;
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(196, 210, 255, 0.88) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 32px rgba(9, 14, 52, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+  color: #0f172a;
+}
+
+.ix-hero {
+  background: linear-gradient(135deg, rgba(29, 34, 110, 0.95) 0%, rgba(79, 70, 229, 0.92) 55%, rgba(109, 40, 217, 0.92) 100%) !important;
+  border: 1.5px solid rgba(165, 180, 252, 0.45);
+  border-radius: 20px !important;
+  box-shadow: 0 16px 38px rgba(8, 12, 46, 0.34) !important;
+}
+
+.ix-kpi:hover {
+  border-color: rgba(124, 58, 237, 0.65) !important;
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.24) !important;
+}
