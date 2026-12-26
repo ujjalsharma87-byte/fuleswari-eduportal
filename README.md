@@ -1,5 +1,7 @@
 # Fuleswari EduPortal — Integrated School ERP
 
+**Live Portal (Production):** https://eduportal-production-6defd967.up.railway.app
+
 **Fuleswari EduPortal** is an offline-capable, security-hardened Integrated School ERP built for **Fuleswari Girls' Higher Secondary School, Sivasagar, Assam**. It preserves and extends the school's verified Class VI–XII conflict-free timetable, substitution, and Class IX ASSEB ledger engines with centralised student/staff records, attendance, examinations, digital office registers, PM POSHAN, Gunotsav, Library, and role-scoped portals.
 
 **Zero third-party Python dependencies:** Built strictly on Python 3.12+ standard library (`http.server`, `sqlite3` WAL, `hashlib`, `hmac`, `zipfile`) and a CSP-compliant Vanilla JS SPA ([static/](file:///C:/Users/ujjal/.gemini/antigravity/scratch/school-timetable/static/)).
