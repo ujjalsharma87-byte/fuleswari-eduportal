@@ -3762,6 +3762,7 @@ def docusign_config(req):
 
 @route("GET", "/api/docusign/envelopes", roles=("super_admin", "principal", "office", "auditor"), perm=("office", "view"))
 def docusign_list_envelopes(req):
+    hs_engine.ensure_hs_schema(req.conn)
     cfg = _docusign_env_config()
     envelopes = rows(req.conn.execute(
         "SELECT * FROM docusign_envelopes ORDER BY id DESC"

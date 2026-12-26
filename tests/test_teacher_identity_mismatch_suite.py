@@ -81,6 +81,9 @@ class TeacherIdentityMismatchSuite(unittest.TestCase):
             erp.ensure_teacher_portal_v2_schema(conn)
             app.ensure_timings_schema(conn)
             app.sync_timings(conn)
+            import v2_engine
+            v2_engine.ensure_v2_schema(conn)
+            erp.ensure_timetable_approval_schema(conn)
 
             # Seed 2 teachers with deliberate mismatched users.full_name vs teachers.name
             conn.execute("INSERT OR IGNORE INTO teachers (id, name, department) VALUES (9201, 'JAYASHREE HAZARIKA DUTTA', 'Science'), (9202, 'ANKANA BARUAH', 'Arts'), (9203, 'SAGARIKA BURAGOHAIN', 'Arts')")

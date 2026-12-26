@@ -54,8 +54,10 @@ def _table_cols(conn: sqlite3.Connection, table: str) -> set[str]:
 def ensure_teacher_portal_v2_schema(conn: sqlite3.Connection) -> None:
     """Apply idempotent migration 032_teacher_portal_v2 without altering existing data."""
     from . import portals as pt
+    from . import exam_mgmt_core as emc
     pt.ensure_portals_schema(conn)
     stf.md.ensure_master_schema(conn)
+    emc.ensure_exam_mgmt_v2_schema(conn)
 
     if _table_exists(conn, "erp_student_attendance"):
         cols = _table_cols(conn, "erp_student_attendance")

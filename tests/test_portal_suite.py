@@ -83,6 +83,8 @@ class PortalEngineeringSuite(unittest.TestCase):
             db_health.ensure_migrations(conn)
             app.ensure_timings_schema(conn)
             app.sync_timings(conn)
+            from tests._ci_bootstrap import ensure_class9_secondary_demo
+            ensure_class9_secondary_demo(conn)
             class9_engine.ensure_ix_schema(conn)
 
             pw_hash = dbm.hash_password("TestPrin@2026")

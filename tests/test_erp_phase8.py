@@ -89,8 +89,13 @@ class ErpPhase8PortalsSuite(unittest.TestCase):
             cls.sub1 = asg["subject_id"]
 
             other_asg = conn.execute(
-                "SELECT teacher_id, section_id, subject_id FROM assignments WHERE teacher_id != ? AND section_id != ? LIMIT 1",
-                (cls.tid1, cls.sec1),
+                """SELECT a.teacher_id, a.section_id, a.subject_id
+                   FROM assignments a
+                   WHERE a.section_id != ?
+                     AND a.section_id NOT IN (SELECT section_id FROM assignments WHERE teacher_id=?)
+                     AND a.section_id NOT IN (SELECT id FROM sections WHERE class_teacher_id=?)
+                   LIMIT 1""",
+                (cls.sec1, cls.tid1, cls.tid1),
             ).fetchone()
             cls.tid2 = other_asg["teacher_id"]
             cls.sec2 = other_asg["section_id"]

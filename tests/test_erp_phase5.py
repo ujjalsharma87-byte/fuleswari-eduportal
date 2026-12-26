@@ -83,6 +83,8 @@ class ErpPhase5AcademicsSuite(unittest.TestCase):
             erp.ensure_academics_schema(conn)
             app.ensure_timings_schema(conn)
             app.sync_timings(conn)
+            from tests._ci_bootstrap import ensure_class9_secondary_demo
+            ensure_class9_secondary_demo(conn)
 
             asg = conn.execute("SELECT teacher_id, section_id, subject_id FROM assignments ORDER BY id LIMIT 1").fetchone()
             cls.assigned_tid = asg["teacher_id"]

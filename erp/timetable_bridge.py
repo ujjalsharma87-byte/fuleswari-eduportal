@@ -757,7 +757,7 @@ def run_controlled_generation(conn: sqlite3.Connection, body: dict, actor_user: 
             "mode": "fresh",
             "placed": gen_res["placed"],
             "unplaced": gen_res["unplaced"],
-            "consecutive_violations": gen_res["consecutive_violations"],
+            "consecutive_violations": gen_res.get("consecutive_violations", 0),
             "valid": gen_res["validation"]["valid"],
             "unscheduled_work": gen_res["validation"].get("missing_periods", []),
             "hard_conflicts": (

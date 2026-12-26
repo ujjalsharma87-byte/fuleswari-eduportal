@@ -48,6 +48,14 @@ def _mask_val(val: str | None, keep: int = 4) -> str:
     return ("X" * max(4, len(s) - keep)) + s[-keep:]
 
 
+def _has_exam_duties_tables(conn: sqlite3.Connection) -> bool:
+    """Guard optional cross-module queries when academics schema has not been initialized."""
+    rows = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('erp_exam_duties', 'erp_exams')"
+    ).fetchall()
+    return len(rows) == 2
+
+
 def _is_masked_placeholder(val: str | None) -> bool:
     s = str(val or "").strip().upper()
     return bool(s) and (s.startswith("XXXX") or s.startswith("****"))
@@ -199,10 +207,15 @@ def get_staff_dashboard(conn: sqlite3.Connection) -> dict:
         "SELECT COUNT(*) FROM erp_staff_duties WHERE end_date >= ? AND status IN ('ASSIGNED','IN_PROGRESS')",
         (today,),
     ).fetchone()[0]
-    upcoming_exam_duties = conn.execute(
-        "SELECT COUNT(*) FROM erp_exam_duties WHERE duty_date >= ?",
-        (today,),
-    ).fetchone()[0]
+    has_exam_tables = _has_exam_duties_tables(conn)
+    upcoming_exam_duties = (
+        conn.execute(
+            "SELECT COUNT(*) FROM erp_exam_duties WHERE duty_date >= ?",
+            (today,),
+        ).fetchone()[0]
+        if has_exam_tables
+        else 0
+    )
 
     service_pending_verify = conn.execute(
         "SELECT COUNT(*) FROM erp_staff_service_history WHERE verification_status IN ('DRAFT','SUBMITTED')"
@@ -212,7 +225,8 @@ def get_staff_dashboard(conn: sqlite3.Connection) -> dict:
     ).fetchone()[0]
     leave_types_count = conn.execute("SELECT COUNT(*) FROM erp_leave_types WHERE is_active=1").fetchone()[0]
     duty_categories_count = conn.execute("SELECT COUNT(*) FROM erp_duty_categories WHERE is_active=1").fetchone()[0]
-    total_duties = conn.execute("SELECT COUNT(*) FROM erp_staff_duties").fetchone()[0] + conn.execute("SELECT COUNT(*) FROM erp_exam_duties").fetchone()[0]
+    exam_duty_count = conn.execute("SELECT COUNT(*) FROM erp_exam_duties").fetchone()[0] if has_exam_tables else 0
+    total_duties = conn.execute("SELECT COUNT(*) FROM erp_staff_duties").fetchone()[0] + exam_duty_count
     total_docs = conn.execute("SELECT COUNT(*) FROM erp_documents WHERE module_code='staff' AND is_deleted=0").fetchone()[0]
 
     # Incomplete records calculation
@@ -472,7 +486,7 @@ def get_staff_detail(conn: sqlite3.Connection, staff_id: int, actor_user: dict |
         ).fetchall()
     ]
     exam_duties = []
-    if sp["teacher_id"]:
+    if sp["teacher_id"] and _has_exam_duties_tables(conn):
         exam_duties = [
             dict(r)
             for r in conn.execute(
@@ -1583,19 +1597,23 @@ def list_staff_duties(
     if to_date:
         ex_where.append("ed.duty_date <= ?")
         ex_args.append(to_date.strip())
-    exam_duties = [
-        dict(r)
-        for r in conn.execute(
-            f"""SELECT ed.*, ex.exam_name, t.name AS full_name, sp.id AS staff_id, sp.employee_code, sp.designation
-                FROM erp_exam_duties ed
-                JOIN erp_exams ex ON ex.id = ed.exam_id
-                JOIN teachers t ON t.id = ed.teacher_id
-                LEFT JOIN erp_staff_profiles sp ON sp.teacher_id = t.id
-                WHERE {' AND '.join(ex_where)}
-                ORDER BY ed.duty_date DESC, ed.start_time ASC LIMIT 200""",
-            tuple(ex_args),
-        ).fetchall()
-    ]
+    exam_duties = (
+        [
+            dict(r)
+            for r in conn.execute(
+                f"""SELECT ed.*, ex.exam_name, t.name AS full_name, sp.id AS staff_id, sp.employee_code, sp.designation
+                    FROM erp_exam_duties ed
+                    JOIN erp_exams ex ON ex.id = ed.exam_id
+                    JOIN teachers t ON t.id = ed.teacher_id
+                    LEFT JOIN erp_staff_profiles sp ON sp.teacher_id = t.id
+                    WHERE {' AND '.join(ex_where)}
+                    ORDER BY ed.duty_date DESC, ed.start_time ASC LIMIT 200""",
+                tuple(ex_args),
+            ).fetchall()
+        ]
+        if _has_exam_duties_tables(conn)
+        else []
+    )
 
     milestones = [
         dict(r)
@@ -1644,7 +1662,7 @@ def _check_duty_conflicts(conn: sqlite3.Connection, sp: sqlite3.Row, sdate: str,
         if _times_overlap(stime, etime, od["start_time"], od["end_time"]):
             conflicts.append(f"Overlaps existing duty '{od['title']}' ({od['start_date']} {od['start_time']}-{od['end_time']})")
 
-    if sp["teacher_id"]:
+    if sp["teacher_id"] and _has_exam_duties_tables(conn):
         ex_rows = conn.execute(
             """SELECT ed.id, ex.exam_name, ed.duty_date, ed.start_time, ed.end_time, ed.room_no
                FROM erp_exam_duties ed JOIN erp_exams ex ON ex.id=ed.exam_id

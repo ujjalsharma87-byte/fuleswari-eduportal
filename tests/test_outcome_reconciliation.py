@@ -101,7 +101,10 @@ class ExpectedOutcomesReconciliationSuite(unittest.TestCase):
                 ("_rec_lib", "RecLib@2026", "librarian", "Reconcile Librarian", None),
                 ("_rec_aud", "RecAud@2026", "auditor", "Reconcile Auditor", None),
             ):
-                conn.execute("DELETE FROM users WHERE username=?", (uname,))
+                conn.execute(
+                    "DELETE FROM users WHERE username=? OR (teacher_id IS NOT NULL AND teacher_id=?)",
+                    (uname, r_tid),
+                )
                 conn.execute(
                     "INSERT INTO users (username, password_hash, role, full_name, teacher_id, active, wing) VALUES (?, ?, ?, ?, ?, 1, 'all')",
                     (uname, dbm.hash_password(pw), role, fname, r_tid),

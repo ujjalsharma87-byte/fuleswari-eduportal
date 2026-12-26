@@ -1271,6 +1271,9 @@ def export_exam_marksheet_xlsx(conn: sqlite3.Connection, *, exam_id: int, sectio
 
 def get_class9_bridge_summary(conn: sqlite3.Connection) -> dict:
     ensure_academics_schema(conn)
+    import class9_engine
+
+    class9_engine.ensure_ix_schema(conn)
     ix_students = conn.execute("SELECT COUNT(*) FROM ix_students").fetchone()[0]
     ix_marks = conn.execute("SELECT COUNT(*) FROM ix_student_marks").fetchone()[0]
     allow_probe = os.environ.get("ERP_ALLOW_SIBLING_PROBE", "").strip() == "1"

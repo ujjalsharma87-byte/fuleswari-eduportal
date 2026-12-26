@@ -127,7 +127,10 @@ class UxPhase7UsabilityAndRegressionSuite(unittest.TestCase):
                 ("_ux7_stu", "Stu@2026", "student", "UX7 Student", None),
                 ("_ux7_par", "Par@2026", "parent", "UX7 Parent", None),
             ):
-                conn.execute("DELETE FROM users WHERE username=?", (uname,))
+                conn.execute(
+                    "DELETE FROM users WHERE username=? OR (teacher_id IS NOT NULL AND teacher_id=?)",
+                    (uname, r_tid),
+                )
                 cur = conn.execute(
                     "INSERT INTO users (username, password_hash, role, full_name, teacher_id, active, wing) VALUES (?, ?, ?, ?, ?, 1, 'all')",
                     (uname, dbm.hash_password(pw), role, fname, r_tid),

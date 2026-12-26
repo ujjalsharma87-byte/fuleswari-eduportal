@@ -80,6 +80,7 @@ class SecurityPhase3RbacOwnershipSuite(unittest.TestCase):
         with dbm.connect() as conn:
             db_health.ensure_migrations(conn)
             erp.ensure_auth_security_schema(conn)
+            erp.ensure_portals_schema(conn)
             app.ensure_timings_schema(conn)
             app.sync_timings(conn)
             conn.execute("UPDATE erp_documents SET is_deleted=1")
@@ -144,7 +145,10 @@ class SecurityPhase3RbacOwnershipSuite(unittest.TestCase):
                 ("_sec3_off", "Sec3Off@2026", "office", "Sec3 Office", None),
                 ("_sec3_tch", "Sec3Tch@2026", "teacher", "Sec3 Teacher", cls.tid1),
             ):
-                conn.execute("DELETE FROM users WHERE username=?", (uname,))
+                conn.execute(
+                    "DELETE FROM users WHERE username=? OR (teacher_id IS NOT NULL AND teacher_id=?)",
+                    (uname, r_tid),
+                )
                 conn.execute(
                     "INSERT INTO users (username, password_hash, role, full_name, teacher_id, active, wing) VALUES (?, ?, ?, ?, ?, 1, 'all')",
                     (uname, dbm.hash_password(pw), role, fname, r_tid),

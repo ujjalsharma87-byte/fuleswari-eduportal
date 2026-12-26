@@ -124,7 +124,10 @@ class ExamManagementV2Suite(unittest.TestCase):
                 ("_ex_tch", "Tch@2026", "teacher", "Exam Teacher", t_for_user),
                 ("_ex_aud", "Aud@2026", "auditor", "Exam Auditor", None),
             ):
-                conn.execute("DELETE FROM users WHERE username=?", (uname,))
+                conn.execute(
+                    "DELETE FROM users WHERE username=? OR (teacher_id IS NOT NULL AND teacher_id=?)",
+                    (uname, tid),
+                )
                 conn.execute(
                     "INSERT INTO users (username, password_hash, role, full_name, teacher_id, active, wing) VALUES (?, ?, ?, ?, ?, 1, 'all')",
                     (uname, dbm.hash_password(pw), role, fname, tid),

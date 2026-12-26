@@ -844,7 +844,7 @@ def generate(conn, section_ids, seed=None, attempts=120):
     """Regenerate timetables for the given sections, keeping all other sections (both wings) fixed."""
     section_ids = [int(s) for s in section_ids]
     if not section_ids:
-        return {"placed": 0, "unplaced": 0, "validation": validate_timetable(conn)}
+        return {"placed": 0, "unplaced": 0, "consecutive_violations": 0, "validation": validate_timetable(conn)}
     marks = ",".join("?" * len(section_ids))
     fixed = conn.execute(
         f"SELECT teacher_id, day, period FROM timetable WHERE section_id NOT IN ({marks})", section_ids).fetchall()
