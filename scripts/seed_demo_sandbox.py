@@ -124,7 +124,10 @@ def main(argv=None) -> int:
         uids = {}
         pw_hash = dbm.hash_password(DEMO_PASSWORD)
         for uname, role, fname, t_id in demo_specs:
-            conn.execute("DELETE FROM users WHERE username=?", (uname,))
+            conn.execute(
+                "DELETE FROM users WHERE username=? OR (teacher_id IS NOT NULL AND teacher_id=?)",
+                (uname, t_id),
+            )
             uid = conn.execute(
                 "INSERT INTO users (username, password_hash, role, full_name, teacher_id, active, wing) VALUES (?,?,?,?,?,1,'all')",
                 (uname, pw_hash, role, fname, t_id),

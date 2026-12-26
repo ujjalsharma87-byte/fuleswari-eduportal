@@ -308,6 +308,8 @@ class PgCompatRuntimeTests(unittest.TestCase):
 
     def test_migration_manifest_and_chunks_integrity(self) -> None:
         manifest_path = os.path.join(ROOT_DIR, "migrations", "postgres", "data_batches", "manifest.json")
+        if not os.path.isfile(manifest_path):
+            self.skipTest("gitignored migrations/postgres/data_batches/manifest.json is absent on clean checkout")
         with open(manifest_path, "r", encoding="utf-8") as fh:
             manifest = json.load(fh)
         self.assertEqual(manifest["non_empty_tables"], 55)
