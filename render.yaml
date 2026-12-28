@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fuleswari-eduportal
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: PORT
+        value: "10000"
+      - key: TT_NO_BROWSER
+        value: "1"
+      - key: ERP_HTTPS
+        value: "1"
+      - key: ERP_SEED_ON_EMPTY
+        value: "1"
+      - key: TT_DB
+        value: "/app/data/school.db"
