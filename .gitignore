@@ -23,6 +23,7 @@ __pycache__/
 *.log
 .pytest_cache/
 .agent_temp/
+.vercel/
 .venv/
 venv/
 .DS_Store

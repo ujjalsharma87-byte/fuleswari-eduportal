@@ -1,7 +1,13 @@
 # Fuleswari EduPortal — Integrated School ERP
 
-**Deploy on Render:** https://render.com/deploy?repo=https://github.com/ujjalsharma87-byte/fuleswari-eduportal
+**Deploy on Render (Backend):** https://render.com/deploy?repo=https://github.com/ujjalsharma87-byte/fuleswari-eduportal
+**Deploy on Vercel (Frontend Proxy):** https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fujjalsharma87-byte%2Ffuleswari-eduportal
 **Previous Railway Host (Paused/Trial Expired):** https://eduportal-production-6defd967.up.railway.app
+
+## Cloud Architecture (Frontend: Vercel · Backend: Render · Database: Supabase)
+- **Frontend (`vercel.json`):** Serves [`static/`](file:///C:/Users/ujjal/.gemini/antigravity/scratch/school-timetable/static/) on Vercel and reverse-proxies `/api/:path*` to Render (`https://fuleswari-eduportal.onrender.com/api/:path*`) so `SameSite=Strict` cookies and `connect-src 'self'` CSP work on one origin. *(Update the rewrite URL in `vercel.json` if Render assigns a suffixed hostname.)*
+- **Backend (`render.yaml` + `Dockerfile`):** Runs `python app.py --no-browser` with `/api/health` health checks and `ERP_HTTPS=1`. Set `DATABASE_URL` in Render's **Environment** tab to your Supabase Supavisor Transaction Pooler URI (`:6543`, `?sslmode=require`).
+- **Database (Supabase Postgres 17):** Project `bkeduaywjxkirnocckpc` (`pg_compat` pool + RLS context binding).
 
 **Fuleswari EduPortal** is an offline-capable, security-hardened Integrated School ERP built for **Fuleswari Girls' Higher Secondary School, Sivasagar, Assam**. It preserves and extends the school's verified Class VI–XII conflict-free timetable, substitution, and Class IX ASSEB ledger engines with centralised student/staff records, attendance, examinations, digital office registers, PM POSHAN, Gunotsav, Library, and role-scoped portals.
 
