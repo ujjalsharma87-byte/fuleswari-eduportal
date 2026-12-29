@@ -301,12 +301,12 @@
               <div class="fg"><label>Gender</label>
                 <select id="sf-gender"><option value="Female" ${(p.gender || 'Female') === 'Female' ? 'selected' : ''}>Female</option><option value="Male" ${p.gender === 'Male' ? 'selected' : ''}>Male</option><option value="Other" ${p.gender === 'Other' ? 'selected' : ''}>Other</option></select>
               </div>
-              <div class="fg"><label>Blood Group</label><input id="sf-bg" value="${esc(p.blood_group || '')}" placeholder="e.g. O+, A+"></div>
-              <div class="fg"><label>Category</label><select id="sf-cat">${['', 'General', 'OBC', 'MOBC', 'SC', 'ST(P)', 'ST(H)', 'EWS'].map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c || 'Select'}</option>`).join('')}</select></div>
-              <div class="fg"><label>Religion (if recorded)</label><input id="sf-rel" value="${esc(p.religion || '')}"></div>
+              <div class="fg"><label>Blood Group (Optional)</label><input id="sf-bg" value="${esc(p.blood_group || '')}" placeholder="e.g. O+, A+"></div>
+              <div class="fg"><label>Category (Optional — scheme/statutory use)</label><select id="sf-cat">${['', 'General', 'OBC', 'MOBC', 'SC', 'ST(P)', 'ST(H)', 'EWS'].map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c || 'Select'}</option>`).join('')}</select></div>
+              <div class="fg"><label>Religion (Optional — statutory register only)</label><input id="sf-rel" value="${esc(p.religion || '')}"></div>
               <div class="fg"><label>Nationality / Mother Tongue</label><div style="display:flex;gap:6px"><input id="sf-nat" value="${esc(p.nationality || 'Indian')}" placeholder="Nationality"><input id="sf-mt" value="${esc(p.mother_tongue || 'Assamese')}" placeholder="Mother tongue"></div></div>
-              <div class="fg"><label>Aadhaar (Last 4 / 12-digit, stored masked)</label><input id="sf-aadhaar" value="${esc(p.aadhaar_last4 || '')}" maxlength="16" placeholder="${p.aadhaar_masked ? esc(p.aadhaar_masked) : 'Last 4 digits or 12 digits'}"></div>
-              <div class="fg"><label>APAAR ID / Samagra ID</label><div style="display:flex;gap:6px"><input id="sf-apaar" value="${esc(p.aadhaar_restricted ? '' : (p.apaar_id || ''))}" placeholder="APAAR ID"><input id="sf-samagra" value="${esc(p.aadhaar_restricted ? '' : (p.samagra_id || ''))}" placeholder="Samagra ID"></div></div>
+              <div class="fg"><label>Aadhaar Last 4 (Optional — masked; collect only if required)</label><input id="sf-aadhaar" value="${esc(p.aadhaar_last4 || '')}" maxlength="16" placeholder="${p.aadhaar_masked ? esc(p.aadhaar_masked) : 'Optional · Last 4 digits stored masked'}"></div>
+              <div class="fg"><label>APAAR ID / Samagra ID (Optional — official board use)</label><div style="display:flex;gap:6px"><input id="sf-apaar" value="${esc(p.aadhaar_restricted ? '' : (p.apaar_id || ''))}" placeholder="Optional APAAR ID"><input id="sf-samagra" value="${esc(p.aadhaar_restricted ? '' : (p.samagra_id || ''))}" placeholder="Optional Samagra ID"></div></div>
             </div>
 
             <div style="font-weight:700;color:#312e81;margin:8px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px">B. Parents, Guardian &amp; Contact</div>
@@ -346,14 +346,27 @@
                 <label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" class="sf-ck" value="${k}" ${ck[k] ? 'checked' : ''}> ${lbl}</label>
               `).join('')}
             </div>
+            ${window.ErpLegal?.renderConsentBlock ? window.ErpLegal.renderConsentBlock({
+              checkboxId: 'sf-guard-consent',
+              purposeCode: 'STUDENT_PORTAL_DATA_PROCESSING',
+              purposeLabel: 'Minor Student Digital & Portal Consent',
+              consentText: 'Parent/Guardian confirms receipt of Privacy Policy and authorises optional student/parent digital portal processing (never mandatory for core school admission).',
+              includeGuardian: true,
+              guardianNameId: 'sf-guard-con-name',
+              guardianRelId: 'sf-guard-con-rel',
+              guardianName: g.full_name || p.father_name || '',
+              guardianRelation: g.relation || 'Guardian',
+              required: false,
+            }) : ''}
             <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px solid var(--line)">
               <button type="button" class="btn btn-ghost" id="sf-cancel">Cancel</button>
-              <button type="button" class="btn btn-ghost" id="sf-save-draft">${ic('save')} Save Draft</button>
-              <button type="button" class="btn btn-primary" id="sf-save-confirm">${ic('check')} ${isEdit ? 'Save Changes' : 'Save &amp; Confirm Admission'}</button>
+              <button type="button" class="btn btn-ghost" id="sf-save-draft">${ic('save')} Save Student Draft</button>
+              <button type="button" class="btn btn-primary" id="sf-save-confirm">${ic('check')} ${isEdit ? 'Save Student Changes' : 'Save &amp; Confirm Admission'}</button>
             </div>
           </form>
         `,
         onOpen: (form, close) => {
+          window.ErpLegal?.wireLegalTriggers(form);
           $('#sf-cancel', form).onclick = () => close();
           const submitProfile = async recState => {
             const checklistObj = {};
@@ -402,6 +415,9 @@
               remarks: $('#sf-rem', form).value.trim(),
               record_state: recState,
               doc_checklist: checklistObj,
+              guardian_consent_accepted: Boolean($('#sf-guard-consent', form)?.checked),
+              guardian_consent_name: ($('#sf-guard-con-name', form)?.value || '').trim(),
+              guardian_consent_relation: ($('#sf-guard-con-rel', form)?.value || '').trim(),
             };
             if (!isEdit) payload.session_id = Number($('#sf-sess', form).value);
             try {

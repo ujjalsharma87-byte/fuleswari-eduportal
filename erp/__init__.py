@@ -11,6 +11,8 @@ from .assets_routes import register_assets_routes
 from .assistant_routes import register_assistant_routes
 from .attendance import ensure_attendance_schema
 from .attendance_routes import register_attendance_routes
+from .compliance import ensure_compliance_schema
+from .compliance_routes import register_compliance_routes
 from .auth_security import (
     begin_mfa_enrollment,
     check_login_throttle,
@@ -149,6 +151,7 @@ __all__ = [
     "ensure_assets_schema",
     "ensure_attendance_schema",
     "ensure_auth_security_schema",
+    "ensure_compliance_schema",
     "ensure_documents_schema",
     "ensure_erp_foundation",
     "ensure_exam_mgmt_v2_schema",
@@ -185,6 +188,7 @@ __all__ = [
     "register_assets_routes",
     "register_assistant_routes",
     "register_attendance_routes",
+    "register_compliance_routes",
     "register_documents_routes",
     "register_exam_v2_routes",
     "register_gunotsav_comm_routes",

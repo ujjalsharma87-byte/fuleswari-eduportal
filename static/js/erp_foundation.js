@@ -83,6 +83,7 @@
       { id: 'audit', label: ErpI18n.t('sec_tab_audit', 'Audit Trail'), icon: 'clipboard' },
       { id: 'sessions', label: ErpI18n.t('sec_tab_sessions', 'Sessions & Logins'), icon: 'users' },
       { id: 'qa', label: 'QA & Readiness', icon: 'check' },
+      { id: 'legal', label: 'Legal, Privacy & Risk', icon: 'shield' },
     ];
     if (isAdmin) {
       tabs.push({ id: 'recovery', label: ErpI18n.t('sec_tab_recovery', 'Password Recovery'), icon: 'key' });
@@ -125,6 +126,7 @@
         else if (activeTab === 'audit') await renderAuditTab();
         else if (activeTab === 'sessions') await renderSessionsTab();
         else if (activeTab === 'qa') await renderQaReadinessTab();
+        else if (activeTab === 'legal') await window.ErpLegal.renderLegalGovernanceSection(stage);
         else if (activeTab === 'recovery') await renderRecoveryTab();
         else if (activeTab === 'mfa') await renderMfaTab();
       } catch (ex) {

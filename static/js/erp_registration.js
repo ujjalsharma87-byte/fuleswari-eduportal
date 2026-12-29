@@ -336,6 +336,8 @@
       const fd = Object.fromEntries(new FormData(form));
       fd.requested_role = selectedRegRole;
       fd.declaration_accepted = Boolean($('#reg-f-decl')?.checked);
+      fd.privacy_consent_accepted = Boolean($('#reg-f-priv-consent')?.checked);
+      fd.privacy_consent_text = 'I have read the Privacy Policy and Terms of Use, and I consent to the processing of my submitted details solely for identity verification and account approval.';
 
       if (selectedRegRole === 'teacher') {
         if (shikshaState.verifiedRecord?.verification_token) {
@@ -362,6 +364,9 @@
       }
       if (fd.password !== fd.confirm_password) {
         return showErr('Password and Confirm Password do not match.');
+      }
+      if (!fd.privacy_consent_accepted) {
+        return showErr('Please read and confirm the Privacy Policy & Terms consent checkbox to proceed.');
       }
       if (!fd.declaration_accepted) {
         return showErr('Please confirm the declaration checkbox to proceed.');

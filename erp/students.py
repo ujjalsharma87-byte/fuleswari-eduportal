@@ -717,6 +717,24 @@ def create_student_admission(conn: sqlite3.Connection, body: dict, actor_user: d
     )
     student_id = pcur.lastrowid
     _upsert_primary_guardian(conn, student_id, b)
+    if b.get("guardian_consent_accepted") in (True, 1, "1", "true", "on"):
+        from . import compliance as comp
+        g_name = str(b.get("guardian_consent_name") or b.get("guardian_name") or b.get("father_name") or "Parent/Guardian").strip()
+        g_rel = str(b.get("guardian_consent_relation") or b.get("guardian_relation") or "Guardian").strip()
+        comp.record_consent(
+            conn,
+            subject_type="STUDENT_GUARDIAN",
+            subject_ref=uid,
+            student_id=student_id,
+            guardian_name=g_name,
+            guardian_relation=g_rel,
+            purpose_code="STUDENT_PORTAL_DATA_PROCESSING",
+            purpose_label="Parent/Guardian Consent for Minor Student Academic & Portal Records",
+            consent_text=str(b.get("guardian_consent_text") or "As Parent/Guardian, I have read the Privacy Policy and authorise school administration and optional digital portal processing for this student."),
+            accepted=True,
+            actor_user=actor_user,
+            ip=ip,
+        )
 
     conn.execute(
         """INSERT INTO erp_student_enrolments (
@@ -865,6 +883,24 @@ def update_student_profile(conn: sqlite3.Connection, student_id: int, body: dict
             )
 
     after = get_student_detail(conn, sid, actor_user=actor_user)
+    if b.get("guardian_consent_accepted") in (True, 1, "1", "true", "on"):
+        from . import compliance as comp
+        g_name = str(b.get("guardian_consent_name") or b.get("guardian_name") or "Parent/Guardian").strip()
+        g_rel = str(b.get("guardian_consent_relation") or b.get("guardian_relation") or "Guardian").strip()
+        comp.record_consent(
+            conn,
+            subject_type="STUDENT_GUARDIAN",
+            subject_ref=after["profile"]["student_uid"],
+            student_id=sid,
+            guardian_name=g_name,
+            guardian_relation=g_rel,
+            purpose_code="STUDENT_PORTAL_DATA_PROCESSING",
+            purpose_label="Parent/Guardian Consent for Minor Student Academic & Portal Records",
+            consent_text=str(b.get("guardian_consent_text") or "As Parent/Guardian, I have read the Privacy Policy and authorise school administration and optional digital portal processing for this student."),
+            accepted=True,
+            actor_user=actor_user,
+            ip=ip,
+        )
     ef.log_audit(
         conn, user=actor_user, module_code="students", action="STUDENT_UPDATE",
         entity_type="erp_student_profiles", entity_id=str(sid),

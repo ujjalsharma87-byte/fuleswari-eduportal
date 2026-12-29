@@ -157,6 +157,10 @@ class SecurityPhase7ReleaseGateSuite(unittest.TestCase):
             ("GET", "^/api/settings/school$"),
             ("GET", "^/api/erp/i18n$"),
             ("GET", "^/api/health$"),
+            ("GET", "^/api/legal/centre$"),
+            ("GET", "^/api/legal/policy/([a-z0-9-]+)$"),
+            ("POST", "^/api/legal/cookie-preferences$"),
+            ("POST", "^/api/legal/grievance$"),
         }
         self.assertEqual(public_routes, expected_public)
 

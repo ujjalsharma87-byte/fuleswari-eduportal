@@ -4533,6 +4533,7 @@ erp.register_teacher_portal_v2_routes(
 )
 erp.register_registration_routes(route, ApiError, dbm, ADMIN_ROLES)
 erp.register_assistant_routes(route, ApiError, dbm, EVERYONE)
+erp.register_compliance_routes(route, ApiError, dbm, ADMIN_ROLES, AUDIT_READERS, EVERYONE)
 
 
 # --------------------------------------------------------------------------- HTTP plumbing

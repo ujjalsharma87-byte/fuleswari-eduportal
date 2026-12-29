@@ -527,6 +527,10 @@ def submit_registration_request(conn: sqlite3.Connection, data: dict, *, ip: str
     password = str(data.get("password") or "")
     confirm_pw = str(data.get("confirm_password") if "confirm_password" in data else password)
     decl = data.get("declaration_accepted") in (True, 1, "1", "true", "on")
+    has_priv_key = "privacy_consent_accepted" in data
+    priv_ok = data.get("privacy_consent_accepted") in (True, 1, "1", "true", "on")
+    if has_priv_key and not priv_ok:
+        raise RegistrationError(400, "Please confirm that you have read the Privacy Policy and consent to registration processing.")
 
     if not full_name or len(full_name) < 2:
         raise RegistrationError(400, "Full Name is required.")
@@ -651,6 +655,19 @@ def submit_registration_request(conn: sqlite3.Connection, data: dict, *, ip: str
         )
     row = conn.execute("SELECT * FROM erp_registration_requests WHERE id=?", (pk,)).fetchone()
     clean = _sanitize_request_row(row)
+    if priv_ok:
+        from . import compliance as comp
+        comp.record_consent(
+            conn,
+            subject_type="REGISTRATION",
+            subject_ref=req_id,
+            purpose_code="REGISTRATION_PROCESSING",
+            purpose_label="Self-Registration Verification & Account Provisioning",
+            consent_text=str(data.get("privacy_consent_text") or "I have read the Privacy Policy and understand how my personal information will be collected and used for account verification and registration."),
+            accepted=True,
+            consent_version=str(data.get("privacy_consent_version") or comp.CONSENT_VERSION),
+            ip=ip,
+        )
     _record_history(
         conn,
         pk,

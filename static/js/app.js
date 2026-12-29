@@ -1916,6 +1916,61 @@
       };
     }
     const av = initials(user.full_name);
+    const qsInput = $('#top-quick-search');
+    const qsPop = $('#top-search-pop');
+    if (qsInput && qsPop) {
+      const permittedModules = allowed.filter(n => n.id);
+      const renderQuickResults = (raw) => {
+        const q = String(raw || '').trim().toLowerCase();
+        const matches = (q
+          ? permittedModules.filter(n => n.label.toLowerCase().includes(q) || (n.groupLabel || '').toLowerCase().includes(q) || (n.sub || '').toLowerCase().includes(q))
+          : permittedModules.slice(0, 7)
+        ).slice(0, 8);
+        if (!matches.length) {
+          qsPop.innerHTML = '<div class="muted" style="padding:10px 12px;font-size:12.5px">No matching modules available for your role.</div>';
+        } else {
+          qsPop.innerHTML = matches.map(m =>
+            `<button type="button" class="tb-search-item" role="option" data-qs-route="${esc(m.id)}"><span>${esc(m.label)}</span><small>${esc(m.groupLabel || 'Module')}</small></button>`
+          ).join('');
+          $$('.tb-search-item', qsPop).forEach(btn => {
+            btn.addEventListener('click', () => {
+              const r = btn.dataset.qsRoute;
+              qsPop.classList.remove('open');
+              qsInput.value = '';
+              if (r) location.hash = '#/' + r;
+            });
+          });
+        }
+        qsPop.classList.add('open');
+      };
+      qsInput.onfocus = () => renderQuickResults(qsInput.value);
+      qsInput.oninput = () => renderQuickResults(qsInput.value);
+      qsInput.onkeydown = (e) => {
+        if (e.key === 'Escape') { qsPop.classList.remove('open'); qsInput.blur(); }
+        if (e.key === 'Enter') {
+          const first = qsPop.querySelector('.tb-search-item');
+          if (first) { e.preventDefault(); first.click(); }
+        }
+      };
+      if (!window._portalQuickSearchBound) {
+        window._portalQuickSearchBound = true;
+        document.addEventListener('click', (e) => {
+          const wrap = $('#tb-search-wrap');
+          const pop = $('#top-search-pop');
+          if (wrap && pop && !wrap.contains(e.target)) pop.classList.remove('open');
+        });
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+            const inp = $('#top-quick-search');
+            if (inp && !$('#app-view')?.classList.contains('hidden')) {
+              e.preventDefault();
+              inp.focus();
+              inp.select();
+            }
+          }
+        });
+      }
+    }
     $('#sb-user').innerHTML = `<div class="avatar" style="width:34px;height:34px;font-size:12px">${av}</div><div><b>${esc(user.full_name)}</b><small>${esc(user.role_label)}</small></div>`;
     $('#avatar-btn').textContent = av;
     $('#role-badge').innerHTML = esc(user.role_label);
@@ -2315,6 +2370,10 @@
     if (swOfficeBtn) swOfficeBtn.onclick = goOfficeRoleSelector;
     const topOfficeBtn = $('#topbar-office-roles-btn');
     if (topOfficeBtn) topOfficeBtn.onclick = goOfficeRoleSelector;
+    $('#my-privacy-btn')?.addEventListener('click', () => {
+      dd.classList.remove('open');
+      window.ErpLegal?.openMyPrivacyConsentsModal();
+    });
     $('#chg-pw-btn').onclick = () => {
       dd.classList.remove('open');
       modal({ title: 'Change password', icon: 'key', size: 'sm', submitText: 'Update password',

@@ -27,14 +27,18 @@
     </div>`;
   }
 
-  function kpiCards(items, esc) {
+  function kpiCards(items, esc, ic) {
     return `<div class="erp-kpi-grid dash-stagger">
       ${items.map((k) => {
         const raw = String(k.val ?? '');
         const isInt = /^\d+$/.test(raw.trim());
+        const icoHtml = ic && k.icon ? `<span class="erp-kpi-ico" aria-hidden="true">${ic(k.icon)}</span>` : '';
         return `<div class="erp-kpi-card">
-        <div class="kpi-label">${esc(k.label)}</div>
-        <div class="kpi-val"${isInt ? ` data-count-to="${raw.trim()}"` : ''} style="color:${k.color || 'var(--ink)'}">${esc(raw)}</div>
+        <div class="erp-kpi-top">
+          <div class="kpi-label">${esc(k.label)}</div>
+          ${icoHtml}
+        </div>
+        <div class="kpi-val"${isInt ? ` data-count-to="${raw.trim()}"` : ''}${k.color ? ` style="color:${esc(k.color)}"` : ''}>${esc(raw)}</div>
         ${k.sub ? `<div class="field-hint">${esc(k.sub)}</div>` : ''}
       </div>`;
       }).join('')}
@@ -42,13 +46,13 @@
   }
 
   function noticesBox(anns, ic, esc) {
-    return `<div class="card" style="margin:0">
+    return `<div class="card lumina-glass-card" style="margin:0">
       <div class="card-h">
         <h3>${ic('mail')} Recent Notices &amp; Circulars</h3>
         <a class="btn btn-sm" href="#/erp-comm">Open Communication</a>
       </div>
       ${anns.length ? anns.map((a) => `
-        <div style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.16);display:flex;justify-content:space-between;gap:8px;align-items:center">
           <div style="min-width:0">
             <strong>${esc(a.title)}</strong>
             <div class="muted" style="font-size:12px">${esc(a.category)} · Audience: ${esc(a.audience)}</div>
@@ -105,13 +109,13 @@
         </div>
         ${alertBanner}
         ${kpiCards([
-          { label: 'Active User Accounts', val: String(sys.users_active ?? 0), sub: `${sys.active_sessions ?? 0} active session(s)` },
-          { label: 'Security Denied Events', val: String(sys.denied_events ?? 0), color: (sys.denied_events || 0) > 0 ? 'var(--warning)' : 'var(--success)', sub: 'Logged in central audit trail' },
-          { label: 'SQLite Backups / Bundles', val: `${sys.db_backups_count ?? 0} / ${sys.recovery_bundles_count ?? 0}`, sub: sys.latest_backup ? `Latest: ${sys.latest_backup}` : 'Run backup regularly' },
-          { label: 'Master Records', val: `${sum.students_active ?? 0} Stu / ${sum.teachers_count ?? 0} Tch`, sub: `${pl.student_links ?? 0} student portal links` },
-        ], esc)}
+          { label: 'Active User Accounts', icon: 'users', val: String(sys.users_active ?? 0), sub: `${sys.active_sessions ?? 0} active session(s)` },
+          { label: 'Security Denied Events', icon: 'shield', val: String(sys.denied_events ?? 0), color: (sys.denied_events || 0) > 0 ? 'var(--warning)' : 'var(--success)', sub: 'Logged in central audit trail' },
+          { label: 'SQLite Backups / Bundles', icon: 'lock', val: `${sys.db_backups_count ?? 0} / ${sys.recovery_bundles_count ?? 0}`, sub: sys.latest_backup ? `Latest: ${sys.latest_backup}` : 'Run backup regularly' },
+          { label: 'Master Records', icon: 'book', val: `${sum.students_active ?? 0} Stu / ${sum.teachers_count ?? 0} Tch`, sub: `${pl.student_links ?? 0} student portal links` },
+        ], esc, ic)}
         <div class="grid g-2" style="margin-bottom:14px">
-          <div class="card" style="margin:0">
+          <div class="card lumina-glass-card" style="margin:0">
             <div class="card-h"><h3>${ic('lock')} System Governance &amp; Administration</h3></div>
             ${actionCardsGrid([
               { route: 'users', icon: 'users', title: 'User Accounts & Roles', sub: 'Provision 10-role accounts & reset codes' },
@@ -143,14 +147,14 @@
         </div>
         ${totalPending > 0 ? renderAlert('warn', 'Items Awaiting Review:', `${pendTt} timetable submission(s)${appReadyTt > 0 ? ` (${appReadyTt} approved awaiting publish)` : ''}, ${sum.pending_leaves || 0} staff leave(s), ${gun.ready_for_verify || 0} Gunotsav item(s), and ${sum.pending_approvals || 0} approval request(s).`) : appReadyTt > 0 ? renderAlert('info', 'Approved Timetable Ready:', `${appReadyTt} Principal-approved timetable version(s) ready for official publication in Timetable Approval.`) : ''}
         ${kpiCards([
-          { label: 'Active Students', val: String(sum.students_active ?? 0), sub: `${sum.enrolled_current_session ?? 0} enrolled in ${sessName}` },
-          { label: 'Latest Attendance', val: att.date ? `${att.pct}%` : '—', color: 'var(--success)', sub: att.date ? `${att.present}/${att.marked} present (${att.date})` : 'No attendance marked yet' },
-          { label: 'Timetable & Exams', val: `${ttPct}% / ${ex.published ?? 0} Pub`, color: 'var(--primary)', sub: `${ex.total ?? 0} exam(s) configured` },
-          { label: 'Finance & PM POSHAN', val: `Rs ${(fin.total_balance ?? 0).toFixed(0)}`, sub: `${pm.total_meals ?? 0} meals · ${pm.low_stock_items ?? 0} low stock` },
-          { label: 'Gunotsav Readiness', val: `${gun.readiness_pct ?? 0}%`, sub: `${gun.verified_items ?? 0}/${gun.total_items ?? 0} items verified` },
-        ], esc)}
+          { label: 'Active Students', icon: 'users', val: String(sum.students_active ?? 0), sub: `${sum.enrolled_current_session ?? 0} enrolled in ${sessName}` },
+          { label: 'Latest Attendance', icon: 'check', val: att.date ? `${att.pct}%` : '—', color: 'var(--success)', sub: att.date ? `${att.present}/${att.marked} present (${att.date})` : 'No attendance marked yet' },
+          { label: 'Timetable & Exams', icon: 'calendar', val: `${ttPct}% / ${ex.published ?? 0} Pub`, color: 'var(--primary)', sub: `${ex.total ?? 0} exam(s) configured` },
+          { label: 'Finance & PM POSHAN', icon: 'briefcase', val: `Rs ${(fin.total_balance ?? 0).toFixed(0)}`, sub: `${pm.total_meals ?? 0} meals · ${pm.low_stock_items ?? 0} low stock` },
+          { label: 'Gunotsav Readiness', icon: 'trophy', val: `${gun.readiness_pct ?? 0}%`, sub: `${gun.verified_items ?? 0}/${gun.total_items ?? 0} items verified` },
+        ], esc, ic)}
         <div class="grid g-2" style="margin-bottom:14px">
-          <div class="card" style="margin:0">
+          <div class="card lumina-glass-card" style="margin:0">
             <div class="card-h"><h3>${ic('clipboard')} Principal Approval Queue &amp; Executive Controls</h3></div>
             ${actionCardsGrid([
               { route: 'erp-timetable-approval', icon: 'shield', title: 'Academic Management · Timetable Approval', sub: 'Clear, approve, reject, freeze or publish official timetables', badge: pendTt > 0 ? `${pendTt} pending` : appReadyTt > 0 ? `${appReadyTt} approved` : tta.is_frozen ? 'Published · Frozen' : '0 pending', badgeCls: pendTt > 0 ? 'badge-warn' : appReadyTt > 0 ? 'badge-info' : 'badge-ok' },
@@ -178,14 +182,14 @@
           </div>
         </div>
         ${kpiCards([
-          { label: 'Active Students', val: String(sum.students_active ?? 0), sub: `${sum.enrolled_current_session ?? 0} enrolled in ${sessName}` },
-          { label: 'Staff & Faculty', val: String(sum.staff_active ?? sum.teachers_count ?? 0), sub: `${sum.teachers_count ?? 0} teaching posts` },
-          { label: 'Open Office Mail/Orders', val: String(off.open_records ?? 0), sub: `${off.total_records ?? 0} total · ${off.assets_needing_repair ?? 0} asset repair` },
-          { label: 'Fund Closing Balance', val: `Rs ${(fin.total_balance ?? 0).toFixed(2)}`, color: 'var(--primary)', sub: `${fin.funds_count ?? 0} active fund heads` },
-          { label: 'Portal Links Active', val: `${pl.student_links ?? 0} / ${pl.verified_parent_links ?? 0}`, sub: 'Student / Verified Parent links' },
-        ], esc)}
+          { label: 'Active Students', icon: 'users', val: String(sum.students_active ?? 0), sub: `${sum.enrolled_current_session ?? 0} enrolled in ${sessName}` },
+          { label: 'Staff & Faculty', icon: 'briefcase', val: String(sum.staff_active ?? sum.teachers_count ?? 0), sub: `${sum.teachers_count ?? 0} teaching posts` },
+          { label: 'Open Office Mail/Orders', icon: 'clipboard', val: String(off.open_records ?? 0), sub: `${off.total_records ?? 0} total · ${off.assets_needing_repair ?? 0} asset repair` },
+          { label: 'Fund Closing Balance', icon: 'briefcase', val: `Rs ${(fin.total_balance ?? 0).toFixed(2)}`, color: 'var(--primary)', sub: `${fin.funds_count ?? 0} active fund heads` },
+          { label: 'Portal Links Active', icon: 'link', val: `${pl.student_links ?? 0} / ${pl.verified_parent_links ?? 0}`, sub: 'Student / Verified Parent links' },
+        ], esc, ic)}
         <div class="grid g-2" style="margin-bottom:14px">
-          <div class="card" style="margin:0">
+          <div class="card lumina-glass-card" style="margin:0">
             <div class="card-h"><h3>${ic('briefcase')} Office Administration Tasks</h3></div>
             ${actionCardsGrid([
               { route: 'erp-timetable-approval', icon: 'shield', title: 'Official Published Timetables', sub: 'View & print Principal-approved timetables', badge: pubV ? 'Published' : 'None', badgeCls: pubV ? 'badge-ok' : 'badge-warn' },
@@ -229,13 +233,13 @@
         </div>
         ${acadAlert}
         ${kpiCards([
-          { label: 'Timetable Scheduled', val: `${ttPct}%`, color: 'var(--primary)', sub: `${baseStats.scheduled}/${baseStats.required} weekly periods` },
-          { label: 'Active Examinations', val: `${ex.active ?? 0} Active / ${ex.published ?? 0} Pub`, sub: `${ex.total ?? 0} total exams configured` },
-          { label: 'Latest Attendance', val: att.date ? `${att.pct}%` : '—', color: 'var(--success)', sub: att.date ? `${att.present}/${att.marked} marked (${att.date})` : 'Not marked yet' },
-          { label: 'Gunotsav Readiness', val: `${gun.readiness_pct ?? 0}%`, sub: `${gun.verified_items ?? 0}/${gun.total_items ?? 0} verified` },
-        ], esc)}
+          { label: 'Timetable Scheduled', icon: 'calendar', val: `${ttPct}%`, color: 'var(--primary)', sub: `${baseStats.scheduled}/${baseStats.required} weekly periods` },
+          { label: 'Active Examinations', icon: 'book', val: `${ex.active ?? 0} Active / ${ex.published ?? 0} Pub`, sub: `${ex.total ?? 0} total exams configured` },
+          { label: 'Latest Attendance', icon: 'check', val: att.date ? `${att.pct}%` : '—', color: 'var(--success)', sub: att.date ? `${att.present}/${att.marked} marked (${att.date})` : 'Not marked yet' },
+          { label: 'Gunotsav Readiness', icon: 'trophy', val: `${gun.readiness_pct ?? 0}%`, sub: `${gun.verified_items ?? 0}/${gun.total_items ?? 0} verified` },
+        ], esc, ic)}
         <div class="grid g-2" style="margin-bottom:14px">
-          <div class="card" style="margin:0">
+          <div class="card lumina-glass-card" style="margin:0">
             <div class="card-h"><h3>${ic('wand')} Academic &amp; Timetable Workflows</h3></div>
             ${actionCardsGrid([
               { route: 'erp-timetable-approval', icon: 'clipboard', title: 'Timetable Approval Status', sub: 'Validate drafts, submit for Principal clearance & view remarks', badge: lvBadge, badgeCls: lvCls },
@@ -269,13 +273,60 @@
       });
     });
     const timelineHtml = tlEvents.length && window.ErpUiKit?.timeline
-      ? `<div class="card" style="margin-bottom:14px">
+      ? `<div class="card lumina-glass-card" style="margin-bottom:14px">
           <div class="card-h"><h3>${ic('clock')} Recent Activity &amp; Upcoming Schedule</h3><a class="btn btn-sm" href="#/erp-comm">Calendar &amp; Notices</a></div>
           ${window.ErpUiKit.timeline(tlEvents)}
         </div>`
       : '';
 
-    el.innerHTML = `${topHtml}${timelineHtml}<div id="dash-timetable-wrap"></div>`;
+    const uiKit = window.ErpUiKit;
+    let chartsHtml = '';
+    if (uiKit?.donutChartCard && uiKit?.areaOverviewCard) {
+      const reqPeriods = Number(baseStats.required || 0);
+      const schPeriods = Number(baseStats.scheduled || 0);
+      const remPeriods = Math.max(0, reqPeriods - schPeriods);
+      const exTotal = Number(ex.total || 0);
+      const exPubPct = exTotal > 0 ? Math.round((Number(ex.published || 0) / exTotal) * 100) : 0;
+      const attPctVal = att.date ? Number(att.pct || 0) : 0;
+      const gunPctVal = Number(gun.readiness_pct || 0);
+      const ovPoints = [
+        { label: 'Timetable', value: ttPct, display: `${ttPct}%` },
+        { label: 'Attendance', value: attPctVal, display: att.date ? `${attPctVal}%` : '—' },
+        { label: 'Exams Pub', value: exPubPct, display: `${ex.published ?? 0}/${exTotal}` },
+        { label: 'Gunotsav', value: gunPctVal, display: `${gunPctVal}%` },
+      ];
+      const areaHtml = uiKit.areaOverviewCard({
+        title: 'Academic & Operational Readiness',
+        subtitle: `Session ${sessName}`,
+        headline: `${ttPct}% Scheduled`,
+        headlineSub: `${schPeriods}/${reqPeriods} weekly periods · ${sum.teachers_count ?? 0} teachers`,
+        points: ovPoints,
+        focusIndex: 0,
+      });
+      const donutHtml = uiKit.donutChartCard({
+        title: 'Timetable Coverage',
+        subtitle: 'Live DB slots',
+        centerValue: `${ttPct}%`,
+        centerLabel: 'Complete',
+        segments: [
+          { label: 'Scheduled Slots', value: schPeriods, color: '#38BDF8' },
+          { label: 'Remaining Slots', value: remPeriods, color: '#C084FC' },
+          { label: 'Gunotsav Verified', value: Number(gun.verified_items || 0), color: '#6EE7B7' },
+        ],
+      });
+      const pubName = ttaInfo.published_version?.name || 'No published timetable';
+      const statusHtml = `<div class="card lumina-glass-card lumina-status-strip" style="margin-bottom:14px">
+        <div class="lumina-status-items">
+          <div class="lumina-status-dot-item"><i></i><div><b>Academic Session</b><small>${esc(sessName)} Active</small></div></div>
+          <div class="lumina-status-dot-item${ttaInfo.published_version ? '' : ' is-warn'}"><i></i><div><b>Timetable Routine</b><small>${esc(pubName)}</small></div></div>
+          <div class="lumina-status-dot-item${(sum.pending_leaves || 0) > 0 ? ' is-warn' : ''}"><i></i><div><b>Pending Approvals</b><small>${sum.pending_leaves || 0} leaves · ${ttaInfo.pending_review || 0} timetable</small></div></div>
+        </div>
+        <a class="btn btn-sm" href="#/erp-timetable-approval">${ic('shield')} Review Workflow</a>
+      </div>`;
+      chartsHtml = `<div class="saas-charts-grid">${areaHtml}${donutHtml}</div>${statusHtml}`;
+    }
+
+    el.innerHTML = `${topHtml}${chartsHtml}${timelineHtml}<div id="dash-timetable-wrap"></div>`;
     const heroEl = el.querySelector('.dash-hero');
     if (heroEl && window.SmartOwl) {
       let owlSlot = el.querySelector('#dash-hero-owl');

@@ -108,9 +108,21 @@
           <button type="button" class="btn btn-sm reg-entry-btn" id="open-register-btn"><i data-icon="user"></i><span>Create Account / Register</span></button>
           <button type="button" class="btn btn-sm reg-status-entry-btn" id="open-reg-status-btn"><i data-icon="search"></i><span>Track Status</span></button>
         </div>
-        <footer class="beehive-copy login-copy">
-          <svg class="bh-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2 6.5 5.2v6.4L12 14.8l5.5-3.2V5.2L12 2zm-6.5 9.8L2 13.8v4.4L6.5 21l4.5-2.6v-4.4l-5.5-2.2zm13 0L13 14v4.4L17.5 21l4.5-2.8v-4.4l-3.5-2z"/></svg>
-          <span>&copy; 2026 <strong>Beehive</strong>. All rights reserved.</span>
+        <footer class="beehive-copy login-copy legal-footer">
+          <div class="legal-footer-brand">
+            <svg class="bh-ico" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2 6.5 5.2v6.4L12 14.8l5.5-3.2V5.2L12 2zm-6.5 9.8L2 13.8v4.4L6.5 21l4.5-2.6v-4.4l-5.5-2.2zm13 0L13 14v4.4L17.5 21l4.5-2.8v-4.4l-3.5-2z"/></svg>
+            <span>&copy; 2026 <strong>Fuleswari EduPortal</strong> | Fuleswari Girls’ HS School, Sivasagar, Assam · Powered by <strong>Beehive</strong></span>
+          </div>
+          <nav class="legal-footer-links" aria-label="Legal and privacy policies">
+            <button type="button" class="footer-legal-link" data-legal-open="privacy-policy">Privacy Policy</button>
+            <button type="button" class="footer-legal-link" data-legal-open="terms-of-use">Terms</button>
+            <button type="button" class="footer-legal-link" data-legal-open="cookie-policy">Cookie Policy</button>
+            <button type="button" class="footer-legal-link" data-legal-open="refund-cancellation">Refund Policy</button>
+            <button type="button" class="footer-legal-link" data-legal-open="accessibility-statement">Accessibility</button>
+            <button type="button" class="footer-legal-link" data-legal-open="copyright-ip">Copyright</button>
+            <button type="button" class="footer-legal-link" data-legal-open="grievance-contact">Grievance Contact</button>
+            <button type="button" class="footer-legal-link" data-cookie-prefs="1">Cookie Preferences</button>
+          </nav>
         </footer>
       </div>
     </div>
@@ -167,6 +179,7 @@
         <form id="reg-main-form" class="reg-form teacher-registration-form" novalidate>
           <div class="reg-section" data-reg-step="1">
             <h3>A. Personal Information</h3>
+            <p class="muted" style="font-size:12px;margin:0 0 10px">Data Minimisation Notice: Mandatory fields (*) verify applicant identity and status notifications. Optional fields can be left blank.</p>
             <div class="reg-grid">
               <label>Full Name <span class="req">*</span><input name="full_name" class="input" required placeholder="e.g. Ananya Sarmah"></label>
               <label>Date of Birth (Optional)<input name="dob" type="date" class="input"></label>
@@ -284,7 +297,20 @@
           </div>
 
           <div class="reg-section" data-reg-step="4">
-            <h3>D. Declaration &amp; Submission</h3>
+            <h3>D. Privacy Consent, Declaration &amp; Submission</h3>
+            <div class="legal-consent-box" style="margin-bottom:10px">
+              <label class="reg-decl-row legal-consent-check" for="reg-f-priv-consent">
+                <input type="checkbox" id="reg-f-priv-consent" name="privacy_consent_accepted" required>
+                <span>I have read the Privacy Policy and Terms of Use, and I consent to the processing of my submitted details solely for identity verification and account approval. <span class="req">*</span></span>
+              </label>
+              <div class="legal-consent-links" style="margin-top:6px">
+                <button type="button" class="auth-switch-link" data-legal-open="privacy-policy">Read Privacy Policy</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="auth-switch-link" data-legal-open="terms-of-use">Read Terms of Use</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="auth-switch-link" data-legal-open="data-collection-usage">Data Collection Notice</button>
+              </div>
+            </div>
             <label class="reg-decl-row">
               <input type="checkbox" id="reg-f-decl" name="declaration_accepted" required>
               <span>I confirm that the information provided is correct and I am authorised to request access to Fuleswari EduPortal.</span>
@@ -486,6 +512,11 @@
           <p id="page-sub"></p>
         </div>
         <div class="tb-right">
+          <div class="tb-search-wrap" id="tb-search-wrap">
+            <i data-icon="search" aria-hidden="true"></i>
+            <input type="search" id="top-quick-search" class="tb-quick-search" placeholder="Search modules… (Ctrl+K)" aria-label="Search permitted portal modules" autocomplete="off">
+            <div class="tb-search-pop" id="top-search-pop" role="listbox" aria-label="Matching modules"></div>
+          </div>
           <div class="tb-context-bar" id="tb-context-bar" aria-label="Active Academic Context"></div>
           <button type="button" class="btn btn-ghost btn-sm" id="lang-toggle-btn" title="Switch English / Assamese">EN · অসমীয়া</button>
           <button type="button" class="btn btn-ghost btn-sm" id="top-rename-school-btn" title="Click to rewrite the school name">
@@ -533,6 +564,7 @@
                 <button type="button" class="motion-pref-btn is-on" id="motion-pref-btn" aria-pressed="true">On</button>
               </div>
               <button id="switch-office-role-btn" class="hidden"><i data-icon="layers"></i> Switch Office Role</button>
+              <button id="my-privacy-btn"><i data-icon="shield"></i> My Privacy &amp; Consents</button>
               <button id="chg-pw-btn"><i data-icon="key"></i> Change password</button>
               <button id="dd-logout"><i data-icon="logout"></i> Sign out</button>
             </div>
@@ -540,9 +572,21 @@
         </div>
       </header>
       <div class="content" id="content" tabindex="-1"></div>
-      <footer class="beehive-copy app-footer">
-        <svg class="bh-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2 6.5 5.2v6.4L12 14.8l5.5-3.2V5.2L12 2zm-6.5 9.8L2 13.8v4.4L6.5 21l4.5-2.6v-4.4l-5.5-2.2zm13 0L13 14v4.4L17.5 21l4.5-2.8v-4.4l-3.5-2z"/></svg>
-        <span>&copy; 2026 <strong>Beehive</strong>. All rights reserved.</span>
+      <footer class="beehive-copy app-footer legal-footer">
+        <div class="legal-footer-brand">
+          <svg class="bh-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2 6.5 5.2v6.4L12 14.8l5.5-3.2V5.2L12 2zm-6.5 9.8L2 13.8v4.4L6.5 21l4.5-2.6v-4.4l-5.5-2.2zm13 0L13 14v4.4L17.5 21l4.5-2.8v-4.4l-3.5-2z"/></svg>
+          <span>&copy; 2026 <strong>Fuleswari EduPortal</strong> | Fuleswari Girls’ HS School, Sivasagar, Assam · Powered by <strong>Beehive</strong></span>
+        </div>
+        <nav class="legal-footer-links" aria-label="Portal Legal and Compliance Links">
+          <button type="button" class="footer-legal-link" data-legal-open="privacy-policy">Privacy Policy</button>
+          <button type="button" class="footer-legal-link" data-legal-open="terms-of-use">Terms &amp; Conditions</button>
+          <button type="button" class="footer-legal-link" data-legal-open="cookie-policy">Cookie Policy</button>
+          <button type="button" class="footer-legal-link" data-legal-open="refund-cancellation">Refund Policy</button>
+          <button type="button" class="footer-legal-link" data-legal-open="accessibility-statement">Accessibility Statement</button>
+          <button type="button" class="footer-legal-link" data-legal-open="copyright-ip">Copyright Policy</button>
+          <button type="button" class="footer-legal-link" data-legal-open="grievance-contact">Grievance Contact</button>
+          <button type="button" class="footer-legal-link" data-cookie-prefs="1">Cookie Preferences</button>
+        </nav>
       </footer>
     </main>
   </div>
@@ -575,6 +619,7 @@
   <script src="/js/game.js"></script>
   <script src="/js/class9_prep.js"></script>
   <script src="/js/erp_ui_kit.js"></script>
+  <script src="/js/erp_legal.js"></script>
   <script src="/js/erp_foundation.js"></script>
   <script src="/js/erp_master.js"></script>
   <script src="/js/erp_students_v2.js"></script>
